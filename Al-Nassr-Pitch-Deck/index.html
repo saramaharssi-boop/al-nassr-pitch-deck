@@ -15,6 +15,7 @@ if(location.protocol==='file:'){const u='http://127.0.0.1:4430/Al-Nassr-Pitch-De
 :root{--n0:#080D20;--n1:#111A33;--n2:#1C2948;--bd:#293654;--blue:#1746C7;--bl:#5279E8;--y:#FFDF00;--t1:#fff;--t2:#B6C4E0;--t3:#8998B5;--grn:#34D399;--hm:#2FE0B5}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#03060f;color:var(--t1);font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+body{position:fixed;inset:0} /* phones: keep the 1920 stage from widening the page (browser zoom-out loop) */
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;}
 .slide{position:absolute;inset:0;background:var(--n0);overflow:hidden;opacity:0;pointer-events:none;transition:opacity .5s}
 .slide.on{opacity:1;pointer-events:auto}
@@ -1408,9 +1409,10 @@ setInterval(()=>{if(!tf.closest('.slide').classList.contains('on'))return;let sc
  new MutationObserver(sync).observe(cz,{attributes:true,attributeFilter:['class']});sync();
  A.addEventListener('play',()=>btn.classList.add('play'));A.addEventListener('pause',()=>btn.classList.remove('play'));A.addEventListener('ended',()=>btn.classList.remove('play'));
  btn.onclick=()=>{if(A.paused)play();else A.pause()};}}
-/* divider video */
-const dv=document.querySelector('.div-vid');if(dv){const ld=()=>{if(!dv.src){dv.src=dv.dataset.src;dv.load()}};if(document.readyState==='complete')ld();else addEventListener('load',ld);dv.addEventListener('play',ld);dv.addEventListener('canplay',()=>dv.classList.add('ok'));dv.addEventListener('error',()=>dv.remove())}
-function onEnter(s){if(s.contains(tf)&&!tf.src)tgo('s=home');S.forEach(x=>x.querySelectorAll('video').forEach(v=>{if(x===s)v.play().catch(()=>{});else v.pause()}))}
+/* divider video (phones: the video and the try-it app load only on their own slide) */
+const TOUCH=matchMedia('(pointer: coarse)').matches||Math.min(screen.width,screen.height)<820;
+const dv=document.querySelector('.div-vid');if(dv){const ld=()=>{if(!dv.src){dv.src=dv.dataset.src;dv.load()}};if(!TOUCH){if(document.readyState==='complete')ld();else addEventListener('load',ld)}dv.addEventListener('play',ld);dv.addEventListener('canplay',()=>dv.classList.add('ok'));dv.addEventListener('error',()=>dv.remove())}
+function onEnter(s){if(s.contains(tf)&&(!tf.src||tf.src==='about:blank'))tgo('s=home');if(TOUCH){if(!s.contains(tf)&&tf.src&&tf.src!=='about:blank')tf.src='about:blank';if(dv&&s.contains(dv)&&!dv.src){dv.src=dv.dataset.src;dv.load()}}S.forEach(x=>x.querySelectorAll('video').forEach(v=>{if(x===s)v.play().catch(()=>{});else v.pause()}))}
 {const m=location.hash.slice(1).split('.');show((+m[0]||1)-1,+m[1]||0)}
 </script>
 <script src="hmorb.js"></script>

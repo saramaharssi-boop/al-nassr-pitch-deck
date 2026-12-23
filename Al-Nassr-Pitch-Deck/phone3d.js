@@ -14,6 +14,9 @@ let gltfP = null;
 const loadPhone = () => gltfP || (gltfP = new GLTFLoader().loadAsync('vendor/phone.glb'));
 const texCache = {};
 const loadTex = (src) => texCache[src] || (texCache[src] = new THREE.TextureLoader().loadAsync(src).then((t) => { t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }));
+/* phones: 3D starts only on its own slide and is shut down after you leave it, drawn at screen size (memory) */
+const MOBILE = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 820;
+const PR = () => MOBILE ? Math.max(0.35, Math.min(1, Math.min(devicePixelRatio, 2) * Math.min(innerWidth / 1920, innerHeight / 1080) * 1.25)) : Math.min(devicePixelRatio, 2);
 const slideOn = (el) => { const s = el.closest('.slide'); return !s || s.classList.contains('on'); };
 
 class FlipPhone {
@@ -22,7 +25,7 @@ class FlipPhone {
     this.screens = mount.dataset.screens.split(',').map((s) => s.trim());
     this.idx = 0; this.shown = 0; this.turn = 0; this.turnFrom = 0; this.turnT = 1; this.intro = 0;
     const r = (this.renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true }));
-    r.setClearColor(0, 0); r.setPixelRatio(Math.min(devicePixelRatio, 2));
+    r.setClearColor(0, 0); r.setPixelRatio(PR());
     r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1;
     mount.appendChild(r.domElement);
     const scene = (this.scene = new THREE.Scene());
@@ -36,20 +39,22 @@ class FlipPhone {
     this.pose = new THREE.Group(); scene.add(this.pose);
     this.stage = new THREE.Group(); this.pose.add(this.stage);
     this.radius = 1;
-    new ResizeObserver(() => this.fit()).observe(mount);
+    (this.ro = new ResizeObserver(() => this.fit())).observe(mount);
     this.ptr = { x: 0, y: 0 }; this.tilt = { x: 0, y: 0 };
-    addEventListener('pointermove', (e) => { const b = mount.getBoundingClientRect(); this.ptr.x = ((e.clientX - b.left) / b.width) * 2 - 1; this.ptr.y = ((e.clientY - b.top) / b.height) * 2 - 1; });
+    addEventListener('pointermove', (this.onPtr = (e) => { const b = mount.getBoundingClientRect(); this.ptr.x = ((e.clientX - b.left) / b.width) * 2 - 1; this.ptr.y = ((e.clientY - b.top) / b.height) * 2 - 1; }));
     this.load();
     const slide = mount.closest('.slide');
-    if (slide) slide.addEventListener('deckstep', (e) => this.go(e.detail.step));
+    this.slideEl = slide; this.onStep = (e) => this.go(e.detail.step);
+    if (slide) slide.addEventListener('deckstep', this.onStep);
     const auto = +mount.dataset.auto;
-    if (auto) setInterval(() => { if (this.mat && slideOn(this.mount)) this.go((this.idx + 1) % this.screens.length); }, auto);
+    if (auto) this.iv = setInterval(() => { if (this.mat && slideOn(this.mount)) this.go((this.idx + 1) % this.screens.length); }, auto);
     this.clock = new THREE.Clock(); this.time = 0;
     r.setAnimationLoop(() => this.frame());
   }
   async load() {
     try {
       const [g, ...tex] = await Promise.all([loadPhone(), ...this.screens.map(loadTex)]);
+      if (this.dead) return;
       this.tex = tex;
       const src = g.scene.getObjectByName('PHONE_ROOT');
       g.scene.updateMatrixWorld(true);
@@ -120,7 +125,7 @@ class Field {
   constructor(mount) {
     this.mount = mount;
     const r = (this.r = new THREE.WebGLRenderer({ alpha: true, antialias: true }));
-    r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setClearColor(0, 0); mount.appendChild(r.domElement);
+    r.setPixelRatio(PR()); r.setClearColor(0, 0); mount.appendChild(r.domElement);
     r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1;
     const S = (this.scene = new THREE.Scene()); S.fog = new THREE.Fog(0x03060f, 160, 420);
     this.cam = new THREE.PerspectiveCamera(42, 1, 0.5, 900);
@@ -210,7 +215,7 @@ class Field {
       const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: k % 4 ? 0xffffff : 0xffdf00, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 }));
       sp.userData = { rows, A0, B0, pt, ph: Math.random() * 6, sp: 0.6 + Math.random() * 1.2 }; this.place(sp); S.add(sp); this.flashes.push(sp);
     }
-    new ResizeObserver(() => this.fit()).observe(mount); this.fit();
+    (this.ro = new ResizeObserver(() => this.fit())).observe(mount); this.fit();
     this.clock = new THREE.Clock(); this.time = 2;
     r.setAnimationLoop(() => this.frame());
   }
@@ -412,7 +417,7 @@ class SeatNav {
   constructor(mount) {
     this.mount = mount; this.scene0 = mount.closest('.scene');
     const r = (this.r = new THREE.WebGLRenderer({ alpha: true, antialias: true }));
-    r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.outputColorSpace = THREE.SRGBColorSpace;
+    r.setPixelRatio(PR()); r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.15; mount.appendChild(r.domElement);
     const S = (this.S = new THREE.Scene()); S.background = new THREE.Color(0x050914); S.fog = new THREE.Fog(0x050914, 14, 34);
     this.cam = new THREE.PerspectiveCamera(72, 1, 0.1, 100);
@@ -486,7 +491,7 @@ class SeatNav {
       const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c2), transparent: true, depthWrite: false })); sp.scale.set(6, 6, 1); sp.position.set(x, y, z); S.add(sp);
     }
     this.t0 = performance.now(); this.resize(); addEventListener('resize', () => this.resize());
-    const loop = () => { requestAnimationFrame(loop); if (!this.scene0 || this.scene0.classList.contains('son') || !this.drawn) this.draw(); };
+    const loop = () => { if (this.dead) return; requestAnimationFrame(loop); if (!this.scene0 || this.scene0.classList.contains('son') || !this.drawn) this.draw(); };
     loop();
   }
   resize() { const w = this.mount.clientWidth || 400, h = this.mount.clientHeight || 860; this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
@@ -512,8 +517,23 @@ class SeatNav {
   }
 }
 
-document.querySelectorAll('[data-phone3d]').forEach((m) => { try { new FlipPhone(m); } catch (e) { m.classList.add('failed'); } });
-document.querySelectorAll('[data-field]').forEach((m) => { try { new Field(m); } catch (e) { console.error(e); } });
-document.querySelectorAll('[data-seatnav]').forEach((m) => { try { new SeatNav(m); } catch (e) { console.error(e); } });
-document.querySelectorAll('[data-findseat]').forEach((m) => { try { new FindSeat(m); } catch (e) { console.error(e); } });
-document.querySelectorAll('[data-seqseat]').forEach((m) => { try { new SeqSeat(m); } catch (e) { console.error(e); } });
+const KINDS = [['[data-phone3d]', FlipPhone], ['[data-field]', Field], ['[data-seatnav]', SeatNav], ['[data-findseat]', FindSeat], ['[data-seqseat]', SeqSeat]];
+const make = (m, C) => { try { return new C(m); } catch (e) { console.error(e); if (C === FlipPhone) m.classList.add('failed'); return null; } };
+const kill = (o) => {
+  o.dead = true; const r = o.renderer || o.r;
+  r.setAnimationLoop(null); clearInterval(o.iv); if (o.ro) o.ro.disconnect();
+  if (o.onPtr) removeEventListener('pointermove', o.onPtr);
+  if (o.onStep && o.slideEl) o.slideEl.removeEventListener('deckstep', o.onStep);
+  (o.scene || o.S).traverse((x) => { if (x.geometry) x.geometry.dispose(); });
+  r.dispose(); r.forceContextLoss(); r.domElement.remove(); o.mount.classList.remove('ready');
+};
+for (const [sel, C] of KINDS) document.querySelectorAll(sel).forEach((m) => {
+  const s = m.closest('.slide');
+  if (!MOBILE || !s) { make(m, C); return; }
+  let inst = null, t = null;
+  const sync = () => {
+    if (s.classList.contains('on')) { clearTimeout(t); t = null; if (!inst) inst = make(m, C); }
+    else if (inst && !t) t = setTimeout(() => { t = null; if (inst && !s.classList.contains('on')) { kill(inst); inst = null; } }, 900);
+  };
+  new MutationObserver(sync).observe(s, { attributes: true, attributeFilter: ['class'] }); sync();
+});
