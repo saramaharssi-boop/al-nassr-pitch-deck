@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Al Nassr Redesign</title>
+<link rel="preload" as="image" href="img/hero-5-3.jpg?v=1797875278" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Alexandria:wght@400..900&family=Changa:wght@400..800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
+<link rel="stylesheet" href="styles.css?v=1797875278">
+<link rel="stylesheet" href="club.css?v=1797763039">
+<link rel="stylesheet" href="scan.css?v=16">
+<link rel="stylesheet" href="benefits.css?v=1797760705">
+<link rel="stylesheet" href="booking.css?v=1797758278">
+<link rel="stylesheet" href="ar-text.css?v=19">
+<style id="pembed">
+.top,#v-ds,.slist,.lvtop,.lvctl,.notes,.gallery,.sec>header,#gal,.sec+.sec{display:none!important}
+#v-sc{display:block!important;padding:0!important;margin:0!important}
+.wrap,.sec,.studio,.ph-wrap{padding:0!important;margin:0!important;max-width:none!important;zoom:1!important;transform:none!important}
+body,html{overflow:hidden!important;background:#080D20!important;margin:0}
+#live .phone{position:fixed!important;left:0;top:0;width:390px!important;height:844px!important;padding:0!important;border-radius:0!important;box-shadow:none!important;z-index:9999;transform:none!important;zoom:1!important}
+#live .phone .scr{border-radius:0!important}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="flagWave" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.005 0.014" numOctaves="1" seed="3" result="n"><animate attributeName="baseFrequency" dur="6s" values="0.005 0.014;0.0058 0.017;0.005 0.014" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G"><animate attributeName="scale" dur="6s" values="3;6;3" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/></feDisplacementMap></filter></svg>
+<div class="top">
+  <div class="brand"><img src="img/al-nassr.svg" width="32" height="32" alt="Al Nassr"><b>Al Nassr</b><span>Visual redesign · Modern Athletic Performance</span></div>
+  <span class="sp"></span>
+  <div class="seg"><button data-v="ds" class="on">Design system</button><button data-v="screens">Screens</button></div>
+  <div class="seg" id="themeSeg"><button data-theme-set="dark" class="on">Dark</button><button data-theme-set="light">Light</button></div>
+  <div class="seg"><button data-lang="en" class="on">EN</button><button data-lang="ar">ع</button></div>
+</div>
+
+<div class="wrap" id="v-ds"><div id="ds"></div></div>
+
+<div class="wrap phone-only" id="v-sc" style="display:none">
+  <section class="sec"><header><span class="k">↗</span><h2>Clickable prototype</h2><p>Tap inside the phone: shortcuts, cards, bottom bar, Predict now (opens the guess sheet), the live moment and the Pitch | List switch all work.</p></header>
+  <div class="studio">
+    <div class="slist" id="slist"></div>
+    <div class="lvtop" id="lvtop"></div>
+    <div class="ph-wrap" id="live"></div>
+    <div class="lvctl" id="lvctl"></div>
+    <div class="notes" id="notes"></div>
+  </div></section>
+  <section class="sec"><header><span class="k">07</span><h2>All screens</h2><p>Click any phone to open it in the prototype above.</p></header>
+  <div class="gallery" id="gal"></div></section>
+</div>
+<script src="ar-text.js?v=1"></script>
+<script src="ticket-scan.js?v=1796897159"></script>
+<script src="stadium-scan.js?v=18"></script>
+<script src="app.js?v=1797763656"></script>
+<script src="club.js?v=1797762894"></script>
+<script src="club-ar.js?v=3"></script>
+<script src="benefits.js?v=1797760943"></script>
+<script src="booking.js?v=1797758278"></script>
+<script>
+{const w=S._want;if(w&&R[w]&&S.screen!==w){S.screen=w;renderStudio()}}
+</script></body>
+</html>
