@@ -1143,7 +1143,7 @@ body[data-dir="f"] .anat + .vis2.on .vsh{animation:vshin 1.6s 1s both}@keyframes
 <!-- 11 DIVIDER -->
 <section class="slide">
   <div class="div-bg"></div>
-  <video class="div-vid" src="img/stock/crowd-video.mp4" muted loop playsinline preload="auto"></video>
+  <video class="div-vid" data-src="img/stock/crowd-video.mp4" muted loop playsinline preload="auto"></video>
   <div class="div-sh"></div>
   <div class="div">
     <div class="ey a">The future</div>
@@ -1409,7 +1409,7 @@ setInterval(()=>{if(!tf.closest('.slide').classList.contains('on'))return;let sc
  A.addEventListener('play',()=>btn.classList.add('play'));A.addEventListener('pause',()=>btn.classList.remove('play'));A.addEventListener('ended',()=>btn.classList.remove('play'));
  btn.onclick=()=>{if(A.paused)play();else A.pause()};}}
 /* divider video */
-const dv=document.querySelector('.div-vid');if(dv){dv.addEventListener('canplay',()=>dv.classList.add('ok'));dv.addEventListener('error',()=>dv.remove())}
+const dv=document.querySelector('.div-vid');if(dv){const ld=()=>{if(!dv.src){dv.src=dv.dataset.src;dv.load()}};if(document.readyState==='complete')ld();else addEventListener('load',ld);dv.addEventListener('play',ld);dv.addEventListener('canplay',()=>dv.classList.add('ok'));dv.addEventListener('error',()=>dv.remove())}
 function onEnter(s){if(s.contains(tf)&&!tf.src)tgo('s=home');S.forEach(x=>x.querySelectorAll('video').forEach(v=>{if(x===s)v.play().catch(()=>{});else v.pause()}))}
 {const m=location.hash.slice(1).split('.');show((+m[0]||1)-1,+m[1]||0)}
 </script>
