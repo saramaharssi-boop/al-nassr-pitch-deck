@@ -1697,7 +1697,7 @@ const dv=document.querySelector('.div-vid');if(dv){const ld=()=>{if(!dv.src){dv.
 function onEnter(s){if(s.contains(tf)&&(!tf.src||tf.src==='about:blank'))tgo('s=home');if(TOUCH){if(!s.contains(tf)&&tf.src&&tf.src!=='about:blank')tf.src='about:blank';if(dv&&s.contains(dv)&&!dv.src){dv.src=dv.dataset.src;dv.load()}}S.forEach(x=>x.querySelectorAll('video').forEach(v=>{if(x===s)v.play().catch(()=>{});else v.pause()}))}
 if(location.search.includes('shot')){const m=location.hash.slice(1).split('.');show((+m[0]||1)-1,+m[1]||0)}else show(0,0) /* refresh always starts from the first slide */
 </script>
-<script src="hmorb.js"></script>
+<script src="hmorb.js?v=20261224b"></script>
 <script>
 /* AI context demo: the assistant's question + shortcuts change with the tab, like the prototype */
 (()=>{const box=document.querySelector('.aictx');if(!box)return;const T=(e)=>e;
@@ -1717,8 +1717,8 @@ if(location.search.includes('shot')){const m=location.hash.slice(1).split('.');s
  if(box.classList.contains('son')){started=1;hmOrb(box.querySelector('canvas'),{n:2600})}
 })();
 </script>
-<script src="text-fx.js"></script>
-<script type="module" src="phone3d.js"></script>
+<script src="text-fx.js?v=20261224b"></script>
+<script type="module" src="phone3d.js?v=20261224b"></script>
 <style>
 /* slide side panel (like Google Slides), opened/closed with the burger button or T */
 #fsb{position:fixed;top:16px;left:16px;z-index:62;width:44px;height:44px;border-radius:14px;border:1px solid var(--bd);background:rgba(17,26,51,.92);cursor:pointer;display:grid;place-items:center;padding:0;transition:background .2s}
