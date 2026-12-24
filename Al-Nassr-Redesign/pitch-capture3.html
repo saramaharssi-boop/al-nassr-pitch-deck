@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Al Nassr Redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Alexandria:wght@400..900&family=Changa:wght@400..800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
+<link rel="stylesheet" href="styles.css?v=1797763983">
+<link rel="stylesheet" href="club.css?v=1797763039">
+<link rel="stylesheet" href="scan.css?v=16">
+<link rel="stylesheet" href="benefits.css?v=1797760705">
+<link rel="stylesheet" href="booking.css?v=1797758278">
+<link rel="stylesheet" href="ar-text.css?v=19">
+<style>
+html,body{background:#080D20!important;margin:0;overflow-x:hidden}
+body>*:not(#cap):not(script):not(svg){display:none!important}
+#cap{width:390px;margin:0}
+#cap .phone{width:390px!important;height:auto!important;padding:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+#cap .phone .scr{height:auto!important;border-radius:0!important;overflow:visible!important;min-height:844px}
+#cap .phone .scroll{position:static!important;overflow:visible!important;height:auto!important}
+#cap .bn{position:fixed!important;top:758px!important;bottom:auto!important}
+#cap .hmfab{position:fixed!important;top:758px!important;bottom:auto!important}
+#cap .skel{display:none!important}
+*{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
+</style></head>
+<body>
+<div class="hidden-shell" style="display:none"><div id="ds"></div><div id="v-ds"></div><div id="v-sc"></div><div id="slist"></div><div id="lvtop"></div><div id="live"></div><div id="lvctl"></div><div id="notes"></div><div id="gal"></div></div>
+<div id="cap"></div>
+<script src="ar-text.js?v=1"></script>
+<script src="ticket-scan.js?v=1796897159"></script>
+<script src="stadium-scan.js?v=18"></script>
+<script src="app.js?v=1797763656"></script>
+<script src="club.js?v=1797762894"></script>
+<script src="club-ar.js?v=3"></script>
+<script src="benefits.js?v=1797760943"></script>
+<script src="booking.js?v=1797758278"></script>
+<script>
+const hp=new URLSearchParams(location.hash.slice(1));const w=hp.get('s')||'home';
+if(['bk','bks','bkp','bkok'].includes(w)){const B=BK();B.team='nas';B.ok=true;B.how=false;B.q=2;if(hp.get('sec'))B.sec=hp.get('sec');if(hp.get('cart'))B.cart={sec:hp.get('cart'),cat:(typeof bkSec==='function'&&bkSec(hp.get('cart'))||[])[5],q:2};if(hp.get('agree'))B.agree=true}
+S.screen=w;
+document.getElementById('cap').innerHTML=phoneHTML(w,true);
+document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
+try{document.querySelectorAll('#cap .tsc').forEach(el=>TicketScan.build(el).frame(4.6))}catch(e){}
+setTimeout(()=>{document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));scrollTo(0,+(hp.get('y')||0))},1500);
+</script><script>/* multi-click capture helper: #...&clicks=sel1|sel2 (clicked 800ms apart) */
+setTimeout(()=>{const c=new URLSearchParams(location.hash.slice(1)).get('clicks');if(!c)return;c.split('|').forEach((sel,i)=>setTimeout(()=>{const el=document.querySelector(sel);if(el)el.click();else console.log('MISS '+sel)},i*800));if(new URLSearchParams(location.hash.slice(1)).get('mv'))setTimeout(()=>{const p=document.querySelector('#live .phone'),cap=document.getElementById('cap');if(p){cap.innerHTML='';cap.appendChild(p)}},c.split('|').length*800+600)},2200)</script>
+<script>if(new URLSearchParams(location.hash.slice(1)).get('fix')){const st=document.createElement('style');st.textContent='#cap .phone .scr{height:844px!important;min-height:0!important;overflow:hidden!important;position:relative!important}#cap .phone .scroll{position:absolute!important;inset:0!important;overflow:hidden!important}';document.head.appendChild(st)}</script>
+<script>setTimeout(()=>{if(!new URLSearchParams(location.hash.slice(1)).get('hc'))return;document.querySelectorAll('[data-hcar]').forEach(w=>{const c=w.children[1];if(c){w.style.scrollBehavior='auto';w.scrollLeft=c.offsetLeft-w.offsetLeft-(w.clientWidth-c.clientWidth)/2}})},2200)</script></body></html>

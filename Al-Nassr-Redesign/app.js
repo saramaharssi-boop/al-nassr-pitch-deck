@@ -118,7 +118,7 @@ function home(){
   </div>
 
   <div class="tier silver hmly tap" data-go="loyalty"><i class="tsh"></i>
-    <div class="hmly-top"><div class="tt"><small>${T('Your points · Silver','نقاطك · فضي')}</small><b class="num">${N(2350)}</b><span>${T('+200 pending','٢٠٠+ قيد المراجعة')}</span></div>
+    <div class="hmly-top"><div class="tt"><small>${T('Your points · Al Alami','نقاطك · العالمي')}</small><b class="num">${N(2350)}</b><span>${T('+200 pending','٢٠٠+ قيد المراجعة')}</span></div>
       <span class="tic"><i class="foil" aria-hidden="true"></i></span></div>
     <div class="tpb"><i style="width:78%"></i></div><p class="hmly-nx">${T('650 to video call with players','٦٥٠ لمكالمة مع اللاعبين')}</p>
     <div class="hmly-st"><div><b>${T('Weekly streak · 4 wks','السلسلة الأسبوعية · ٤ أسابيع')}</b><small>${T('1 challenge this week keeps it','تحدي واحد هالأسبوع يحافظ عليها')}</small></div><div class="dots">${[1,1,1,1,0,0].map(o=>`<i class="${o?'on':''}"></i>`).join('')}</div></div>
@@ -321,14 +321,14 @@ const tierPat=k=>{
 /* Nassr Club: swiping to Blue / Gold swaps the challenges + rewards below the cards (in place, no re-render) */
 /* tier benefits shown ON the page (not behind the card) — data from TIERBEN in benefits.js */
 function lyBen(k){if(!window.TIERBEN)return'';const t=TIERBEN()[k],lk=t.st==='lock';
-  const sub=k==='blue'?T('Unlocked · yours to keep','مفتوحة · معك دايم'):k==='silver'?T('Your level · always on','مستواك · دايمًا فعّالة'):T('Unlock at Gold · 4 matches to go','تنفتح بالذهبي · باقي ٤ مباريات');
+  const sub=k==='blue'?T('Unlocked · yours to keep','مفتوحة · معك دايم'):k==='silver'?T('Your level · always on','مستواك · دايمًا فعّالة'):T('Unlock at Najd Knight · 4 matches to go','تنفتح بفارس نجد · باقي ٤ مباريات');
   return `<div class="lysh"><div><h3>${T(`${t.n} benefits`,`مزايا ${t.n}`)}</h3><small class="qmeta">${sub}${t.inc?` · ${t.inc}`:''}</small></div></div>
   <div class="px"><div class="lytl lytben ${lk?'lock':''}">${t.rows.map(([i,b,sm,go])=>`<div class="lytr${go?' tap" data-tierfb="1':''}">${I(i,'','font-size:22px')}<span><b>${b}</b><small>${sm}</small></span>${go?CH('r',16):lk?I('lock-keyhole','lk','font-size:18px'):''}</div>`).join('')}</div></div>`}
 function lyTierView(k){
   const row=(st,i,t,s,p)=>`<div class="lytr ${st}">${I(i,'','font-size:22px')}<span><b>${t}</b><small>${s}</small></span><em>${p}</em>${st==='done'?I('check-circle','ok','font-size:20px'):I('lock-keyhole','lk','font-size:18px')}</div>`;
   if(k==='blue')return `<div class="lyt" data-lyt="blue">
   ${lyBen('blue')}
-  <div class="lysh"><div><h3>${T('Challenges','التحديات')}</h3><small class="qmeta">${T('Bronze level · all 4 done','المستوى البرونزي · ٤ من ٤ تمت')}</small></div></div>
+  <div class="lysh"><div><h3>${T('Challenges','التحديات')}</h3><small class="qmeta">${T('Al Shams level · all 4 done','مستوى الشمس · ٤ من ٤ تمت')}</small></div></div>
   <div class="px"><div class="lytl">
     ${row('done','user-circle',T('Create your account','سجّل حسابك'),T('Welcome to Nassr Club','حياك في نادي النصر'),'+50')}
     ${row('done','ticket',T('Link your first ticket','اربط أول تذكرة'),T('From your match booking','من حجز المباراة'),'+100')}
@@ -338,7 +338,7 @@ function lyTierView(k){
   </div>`;
   return `<div class="lyt" data-lyt="gold">
   ${lyBen('gold')}
-  <div class="lysh"><div><h3>${T('Gold challenges','تحديات الذهبي')}</h3><small class="qmeta">${T('Unlock at Gold · 4 matches to go','تنفتح بالذهبي · باقي ٤ مباريات')}</small></div></div>
+  <div class="lysh"><div><h3>${T('Najd Knight challenges','تحديات فارس نجد')}</h3><small class="qmeta">${T('Unlock at Najd Knight · 4 matches to go','تنفتح بفارس نجد · باقي ٤ مباريات')}</small></div></div>
   <div class="px"><div class="lytp"><span><b>${T('Attend 10 matches this season','احضر ١٠ مباريات هالموسم')}</b><small>6/10</small></span><div class="tpb"><i style="width:60%"></i></div><small>${T('Your next home match counts. Scan your ticket at the gate.','مباراتك الجاية على أرضنا تنحسب. امسح تذكرتك عند البوابة.')}</small><a class="btn y full tap" data-go="fixtures">${T('Find a match','دوّر مباراة')}</a></div>
   <div class="lytl">
     ${row('lock','flag',T('Attend the Riyadh derby','احضر ديربي الرياض'),T('Home or away','على أرضنا أو برا'),'+300')}
@@ -355,9 +355,9 @@ function loyalty(){
 
   <div class="lybg" data-tier="silver" aria-hidden="true"><i class="b"></i><i class="s"></i><i class="g"></i></div>
   <div class="tiers" data-tiers${window._lyReady?'':' data-ld'}>${[
-    {k:'blue',n:T('Bronze','برونزي'),s:T('Completed · 0–4 matches','مكتمل · ٠–٤ مباريات'),st:'done'},
-    {k:'silver',n:T('Silver','فضي'),s:T('6 of 10 matches to Gold','٦ من ١٠ مباريات للذهبي'),st:'cur'},
-    {k:'gold',n:T('Gold','ذهبي'),s:T('Attend 10 matches this season to unlock','احضر ١٠ مباريات هالموسم وافتحه'),st:'lock'}]
+    {k:'blue',n:T('Al Shams','الشمس'),s:T('Completed · 0–4 matches','مكتمل · ٠–٤ مباريات'),st:'done'},
+    {k:'silver',n:T('Al Alami','العالمي'),s:T('6 of 10 matches to Najd Knight','٦ من ١٠ مباريات لفارس نجد'),st:'cur'},
+    {k:'gold',n:T('Najd Knight','فارس نجد'),s:T('Attend 10 matches this season to unlock','احضر ١٠ مباريات هالموسم وافتحه'),st:'lock'}]
    .map(t=>`<div class="tier ${t.k} ${t.st}"><span class="tsk" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span>${tierPat(t.k)}<i class="tsh"></i>
      <div class="tt"><small>${t.st==='cur'?T('Your level','مستواك'):T('Level','المستوى')}</small><b>${t.n}</b><span>${t.s}</span>${t.st==='cur'?`<div class="tpb"><i style="width:60%"></i></div>`:''}</div>
      <span class="tic"><i class="foil" aria-hidden="true"></i>${t.st==='lock'?`<em class="tbd">${I('lock-keyhole','','font-size:14px')}</em>`:t.st==='done'?`<em class="tbd">${I('check-circle','','font-size:16px')}</em>`:''}</span></div>`).join('')}</div>
@@ -388,18 +388,18 @@ const HUBCH=()=>[
 function rewards(){
   const pts=2350;
   return `${sb()}${back(T('Rewards','المكافآت'))}
-  <div class="px"><div class="card rwbal"><div><small class="lb">${T('Your points','نقاطك')}</small><b class="num">${N(pts)}</b></div><span class="tag o">${I('crown','','font-size:13px')}${T('Silver','فضي')}</span></div></div>
+  <div class="px"><div class="card rwbal"><div><small class="lb">${T('Your points','نقاطك')}</small><b class="num">${N(pts)}</b></div><span class="tag o">${I('crown','','font-size:13px')}${T('Al Alami','العالمي')}</span></div></div>
   ${window.fbRewards?fbRewards():''}
   <div class="lysh"><div><small>${T('Spend your points','اصرف نقاطك')}</small><h3>${T('Get a reward','خذ مكافأة')}</h3></div></div>
   <div class="px lyrw">${LYR().map(r=>{const ok=pts>=r.p;return `<div class="lyv ${r.c} ${r.out?'out':''} tap"><div class="im">${I(r.i,'','font-size:34px')}${r.out?`<span class="tag k">${T('Sold out','نفدت')}</span>`:r.left?`<span class="tag k">${r.left}</span>`:''}</div><b>${r.t}</b><span class="num">${N(r.p)}<small> ${T('pts','نقطة')}</small></span>${r.out?`<small class="st">${T('Next spots in January','أماكن جديدة في يناير')}</small>`:ok?`<small class="st ok">${I('check-circle','','font-size:14px')}${T('You can get it','تقدر تاخذها')}</small>`:`<small class="st">${N(r.p-pts)} ${T('more needed','تحتاجها')}</small>`}</div>`}).join('')}</div>
-  <div class="lysh"><div><small>${T('Unlock at Gold','تنفتح بالذهبي')}</small><h3>${T('Gold benefits','مزايا الذهبي')}</h3></div></div>
+  <div class="lysh"><div><small>${T('Unlock at Najd Knight','تنفتح بفارس نجد')}</small><h3>${T('Najd Knight benefits','مزايا فارس نجد')}</h3></div></div>
   <div class="px lyrw3 lock">${[['running-round',T('Walk-out draw','سحب النزول للملعب')],['cup-first',T('Meet the players','قابل اللاعبين')],['armchair',T('VIP seat upgrade','ترقية لمقعد VIP')]].map(([i,l])=>`<div>${I('lock-keyhole','lk','font-size:14px')}${I(i,'','font-size:30px')}<b>${l}</b></div>`).join('')}</div>
   `;
 }
 /* How it works (from the ? and the question row) */
 function howto(){
   return `${sb()}${back(T('How it works','كيف يشتغل'))}
-  <div class="px hwst">${[['cup-star',T('Complete challenges','أنجز التحديات'),T('Attend matches, predict scores, watch and invite friends. Each one gives you points.','احضر، توقّع، شاهد وادعُ أصدقاءك. كل وحدة تعطيك نقاط.')],['crown',T('Level up','ارفع مستواك'),T('Your level comes from matches you attend this season: Bronze 0–4, Silver 5–9, Gold 10+.','مستواك من المباريات اللي تحضرها: برونزي ٠–٤، فضي ٥–٩، ذهبي ١٠+.')],['gift',T('Get rewards','خذ مكافآت'),T('Every level has benefits. Spend points on rewards. Spending never lowers your level or rank.','لكل مستوى مزايا. اصرف نقاطك على المكافآت. الصرف ما ينزّل مستواك ولا ترتيبك.')]]
+  <div class="px hwst">${[['cup-star',T('Complete challenges','أنجز التحديات'),T('Attend matches, predict scores, watch and invite friends. Each one gives you points.','احضر، توقّع، شاهد وادعُ أصدقاءك. كل وحدة تعطيك نقاط.')],['crown',T('Level up','ارفع مستواك'),T('Your level comes from matches you attend this season: Al Shams 0–4, Al Alami 5–9, Najd Knight 10+.','مستواك من المباريات اللي تحضرها: الشمس ٠–٤، العالمي ٥–٩، فارس نجد ١٠+.')],['gift',T('Get rewards','خذ مكافآت'),T('Every level has benefits. Spend points on rewards. Spending never lowers your level or rank.','لكل مستوى مزايا. اصرف نقاطك على المكافآت. الصرف ما ينزّل مستواك ولا ترتيبك.')]]
     .map(([i,b,t],n)=>`<div class="hw"><span class="n num">${n+1}</span>${I(i,'','font-size:26px;color:var(--y)')}<div><b>${b}</b><small>${t}</small></div></div>`).join('')}</div>
   <div class="lysh"><div><h3>${T('Questions','أسئلة')}</h3></div></div>
   <div class="px">${lyFaq()}</div>
@@ -615,7 +615,7 @@ function member(){
   </div>
   <p class="pfpayn">${T('Earn Nassr Club points every time you pay','اكسب نقاط نادي النصر مع كل عملية دفع')}</p></div>
 
-  <div class="px"><button class="pfmini tap" data-go="loyalty">${crest(34)}<span class="tx"><b>${T('Silver member','عضو فضي')}</b><small>${T('2,350 points · 6 of 10 matches to Gold','٢٬٣٥٠ نقطة · ٦ من ١٠ مباريات للذهبي')}</small><span class="bar2"><i style="width:60%"></i></span></span>${CH('r',18)}</button></div>
+  <div class="px"><button class="pfmini tap" data-go="loyalty">${crest(34)}<span class="tx"><b>${T('Al Alami member','عضو العالمي')}</b><small>${T('2,350 points · 6 of 10 matches to Najd Knight','٢٬٣٥٠ نقطة · ٦ من ١٠ مباريات لفارس نجد')}</small><span class="bar2"><i style="width:60%"></i></span></span>${CH('r',18)}</button></div>
 
   <div class="px pft3">${[['scanner',T('Scan ticket','امسح التذكرة'),'scan'],['ticket',T('My tickets','تذاكري'),'tickets'],['bag-4',T('Orders','طلباتي'),'shop']]
     .map(([i,b,g])=>`<button class="tap" ${g?`data-go="${g}"`:''}>${IL(i,'font-size:32px')}<b>${b}</b></button>`).join('')}</div>
@@ -882,7 +882,7 @@ let _chT=null;
 function chTick(){clearInterval(_chT);_chT=setInterval(()=>{document.querySelectorAll('#live [data-chcd]').forEach(e=>{const k=e.dataset.chcd,left=Math.max(0,Math.round((S.chEnd[k]-Date.now())/1000));e.textContent=fmtS(left);document.querySelectorAll(`#live [data-chbar="${k}"]`).forEach(b=>b.style.width=(left/+b.dataset.win*100)+'%');const row=document.querySelector(`#live .chi[data-ck="${k}"]`);if(row&&row.classList.contains('now'))row.classList.toggle('urgent',left<=(+row.dataset.urg||120));if(left<=0&&!e.dataset.gone){e.dataset.gone=1;if(S.chOpen===k)chSheetClose();setTimeout(mcUpdate,400)}})},1000)}
 function chFocus(){const sc=document.querySelector('#live .scroll'),el=sc&&sc.querySelector('.chi.pop,.chi.just');if(!el)return;const y=el.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-150;if(RM())sc.scrollTop=y;else sc.scrollTo({top:y,behavior:'smooth'})}
 /* Anthem captions: [start second, Arabic (lyrics supplied by the user), English translation, chorus?]. Timings are estimates: adjust each start second to the audio in audio/anthem.mp3 */
-const ANTHEM_LINES=[[6,'فلتصمت الدنيا لتسمع صوتنا','Let the world fall silent to hear our voice'],[14,'ولينطق التاريخ ليحكي مجدنا','And let history speak of our glory'],[22,'احيا نروي موتنا وعشقنا','We live to tell of our love, to the end'],[29,'نصر انا .. والنصر يجري في دمي','I am Nassr, and Nassr runs in my blood',1],[37,'النادي الملكي قد عشق البقاء','The royal club was made to endure'],[45,'للعالمية واستحق الارتقاء','It reached the world and earned its rise'],[53,'نصر بمن حضر اسود في اللقاء','Victory with all who came, lions in every match'],[61,'نصر انا .. والنصر يجري في دمي','I am Nassr, and Nassr runs in my blood',1],[68,'جمهوره شمس تضيء العالمين','Its fans are a sun that lights up the world'],[76,'ورجاله رمز الوفاء الخالدين','Its men, the eternal symbol of loyalty'],[84,'ونقشوا حروف النصر فوق الجبين','They carved the letters of Nassr on their brow'],[92,'نصر انا .. والنصر يجري في دمي','I am Nassr, and Nassr runs in my blood',1]],ANTHEM_LEN=102;
+const ANTHEM_LINES=[[6,'فلتصمت الدنيا لتسمع صوتنا','Let the world fall silent to hear our voice'],[14,'ولينطق التاريخ ليحكي مجدنا','And let history speak of our glory'],[22,'احيا نروي موتنا وعشقنا','We live to tell of our love, to the end'],[29,'نصر انا .. والنصر يجري في دمي','I am Nassr, and Nassr runs in my blood',1],[37,'النادي الملكي قد عشق البقاء','The royal club was made to endure'],[45,'للعالمية واستحق الارتقاء','It reached the world and earned its rise'],[53,'نصر بمن حضر اسود في اللقاء','Victory with all who came, lions in every match'],[61,'نصر انا .. والنصر يجري في دمي','I am Nassr, and Nassr runs in my blood',1],[68,'جمهوره شمس تضيء العالمين','Its fans are a sun that lights up the world'],[76,'ورجاله رمز الوفاء الخالدين','Its men, the eternal symbol of loyalty'],[84,'ونقشوا حروف النصر فوق الجبين','They carved the letters of Nassr on their brow'],[92,'نصر انا .. والنصر يجري في دمي','I am Nassr, and Nassr runs in my blood',1]],ANTHEM_LEN=93;
 const ANTHEM=()=>[T('[Anthem line 1 · official lyrics from the club]','[سطر النشيد ١ · الكلمات الرسمية من النادي]'),T('[Anthem line 2]','[سطر النشيد ٢]'),T('[Anthem line 3]','[سطر النشيد ٣]')];
 /* Player of the Match — Juventus "Vote your MVP" pattern (photo grid, number – name, % + votes, sponsor lockup) + both squads + search */
 const POTV={nas:{'7':31,'10':24,'80':16,'11':7,'79':5,'24':4,'26':3,'3':2,'12':2,'2':1,'17':1,'21':1,'23':0},okh:{'13':1,'1':1,'22':0,'55':0,'77':0}},POTN=12480;
@@ -957,7 +957,7 @@ function anRender(){const root=document.querySelector('#live .chsh .anth');if(!r
   const ly=root.querySelector('.anly'),c=ps[cur];if(c)ly.scrollTo({top:c.offsetTop-ly.clientHeight/2+c.clientHeight/2,behavior:RM()?'auto':'smooth'});
   if(t>=ANTHEM_LEN){if(_an.sing)return anSingFinish();anStop();_an.t=0;anRender()}}
 function anToggle(){if(_an.on){anStop();return anRender()}
-  _an.on=true;if(!_an.au){_an.au=new Audio('audio/anthem.mp3');_an.au.addEventListener('canplay',()=>{_an.real=true},{once:true});_an.au.addEventListener('error',()=>{_an.real=false},{once:true});_an.au.addEventListener('ended',()=>{if(_an.sing)return anSingFinish();anStop();_an.t=0;anRender()})}
+  _an.on=true;if(!_an.au){_an.au=new Audio('audio/nassr-chant.mp3');_an.au.addEventListener('canplay',()=>{_an.real=true},{once:true});_an.au.addEventListener('error',()=>{_an.real=false},{once:true});_an.au.addEventListener('ended',()=>{if(_an.sing)return anSingFinish();anStop();_an.t=0;anRender()})}
   _an.au.play().then(()=>{_an.real=true}).catch(()=>{_an.real=false});
   let last=Date.now();_an.iv=setInterval(()=>{const n=Date.now();if(!_an.real)_an.t+=(n-last)/1000;last=n;anRender()},250);anRender()}
 function anSingBtn(){return `<button class="btn y full tap" data-ansing>${I('microphone-2','','font-size:18px')}${T('Sing along','غنّ معنا')}</button>`}
@@ -980,7 +980,7 @@ function chSheetClose(){S.chOpen=null;anStop();_an.t=0;_an.sing=false;const scr=
 /* Ask bar — type or speak (HUMAIN Saudi Arabic speech); answers come from the club data layer (canned for the prototype) */
 const ASKA=q=>{q=q.toLowerCase();
   if(/next match|when.*play|المباراة الجاية|متى/.test(q))return T('Next up: Al Nassr vs Al-Okhdood, Tue 23 Dec at 20:00, Al-Awwal Park. Tickets are still on sale.','المباراة الجاية: النصر ضد الأخدود، الثلاثاء ٢٣ ديسمبر الساعة ٨ مساءً في الأول بارك. التذاكر لسا متوفرة.');
-  if(/point|gold|level|نقاط|نقطة|الذهبي|مستوى/.test(q))return T('You have 2,350 points and you’re Silver. Attend 4 more matches this season to reach Gold.','عندك ٢٬٣٥٠ نقطة ومستواك فضي. احضر ٤ مباريات زيادة هالموسم وتوصل للذهبي.');
+  if(/point|gold|najd|knight|level|نقاط|نقطة|الذهبي|فارس|مستوى/.test(q))return T('You have 2,350 points and you’re Al Alami. Attend 4 more matches this season to reach Najd Knight.','عندك ٢٬٣٥٠ نقطة ومستواك العالمي. احضر ٤ مباريات زيادة هالموسم وتوصل لفارس نجد.');
   if(/step|walk|خطو|مشي/.test(q))return T('The Nassr Walk is at 6.4 million of 10 million steps, with 18,240 fans taking part. Join from the Home card.','مشي النصر وصل ٦٫٤ مليون من ١٠ مليون خطوة، و١٨٬٢٤٠ مشجع مشاركين. انضم من بطاقة الرئيسية.');
   if(/ronaldo|رونالدو/.test(q))return T('Ronaldo scored the opener at 12’, curling in from 20 metres after Brozović’s pass. It was his first shot on target.','رونالدو سجّل هدف التقدم في الدقيقة ١٢ بتسديدة مقوّسة من ٢٠ متر بعد تمريرة بروزوفيتش، وكانت أول تسديدة له على المرمى.');
   if(/man[eé]|ماني/.test(q))return T('Mané scored at 54’ after a one-two with Félix, and set up Wesley’s goal at 81’.','ماني سجّل في الدقيقة ٥٤ بعد تبادل مع فيليكس، وصنع هدف ويسلي في الدقيقة ٨١.');
@@ -1323,7 +1323,7 @@ const NOTES={
  club:[[T('1955 as a graphic','١٩٥٥ كعنصر'),'Founding year at 150px on the blue pitch hero.','Brief §3'],[T('Squad as player cards','الفريق كبطاقات'),'Rotating yellow / blue / navy cards keep the grid from looking like a dashboard.','Brief §8'],[T('Trophy cabinet','خزانة البطولات'),'Asymmetric: one tall yellow tile + two navy tiles.','Brief §8'],[T('Placeholders','قيم مؤقتة'),'Title counts and years in [brackets] must be confirmed with the club.','To confirm']],
  challenges:[[T('Campaign hero','حملة'),'Derby Month on blue with progress ring.','Challenges try-out'],[T('Weekly streak','السلسلة'),'Yellow flame tile + day track. One challenge a week keeps it.','Duolingo mechanic'],[T('Pitch | List','ملعب | قائمة'),'Both modes kept from the try-out; switch inside.','Your try-out'],[T('Flat badges','أوسمة مسطحة'),'Shield / hex / medal shapes, Solar icons, no 3D or cartoons.','Brief §7']],
  loyalty:[[T('Points first','النقاط أولاً'),'Available points at 104px, pending shown separately.','Loyalty MVP'],[T('Double-points match','مباراة مضاعفة'),'Blue colour block, links to match-day.','Loyalty MVP'],[T('Member-access rewards','مكافآت حصرية'),'Yellow / blue / navy cards create rhythm.','Brief §2'],[T('One list for the rest','قائمة واحدة'),'Link ticket, My rewards, Earn, History, How it works.','Chipotle / adidas pattern']],
- member:[[T('Member card','بطاقة العضو'),'Yellow jersey-texture card with name in display type and QR.','Brief §6'],[T('Level = matches attended','المستوى = الحضور'),'Bronze 0–4 · Silver 5–9 · Gold 10+, ring progress.','Loyalty simple model'],[T('Perks','المزايا'),'Perk tiles; the next level’s perk is dashed and locked.','Gamification'],[T('Prices not shown','بدون أسعار'),'Paid membership plans need club input.','To confirm']],
+ member:[[T('Member card','بطاقة العضو'),'Yellow jersey-texture card with name in display type and QR.','Brief §6'],[T('Level = matches attended','المستوى = الحضور'),'Al Shams 0–4 · Al Alami 5–9 · Najd Knight 10+, ring progress.','Loyalty simple model'],[T('Perks','المزايا'),'Perk tiles; the next level’s perk is dashed and locked.','Gamification'],[T('Prices not shown','بدون أسعار'),'Paid membership plans need club input.','To confirm']],
 };
 /* ---------- motion: splash + scroll reveal (live phone only) ---------- */
 let _lastRev=null,_io=null;
@@ -1799,12 +1799,12 @@ function hmLight(cv){if(!cv)return;const gl=cv.getContext('webgl',{antialias:fal
 /* HUMAIN: shortcuts answer inside the chat (rich cards + follow-up chips); nothing navigates away */
 const HMFU=k=>({news:[['recap',T('Match recap','ملخص المباراة')],['next',T('Next match','المباراة القادمة')]],chal:[['pts',T('My points','نقاطي')],['next',T('Next match','المباراة القادمة')]],
   next:[['opp',T('About Al-Okhdood','عن الأخدود')],['get',T('Getting there','الوصول للملعب')]],recap:[['player',T('Know the player','اعرف اللاعب')],['news',T('Latest news','آخر الأخبار')]],
-  pts:[['chal',T('Next challenges','التحديات القادمة')],['gold',T('How do I reach Gold?','كيف أوصل للذهبي؟')]],player:[['recap',T('Match recap','ملخص المباراة')],['chal',T('Next challenges','التحديات القادمة')]],
+  pts:[['chal',T('Next challenges','التحديات القادمة')],['gold',T('How do I reach Najd Knight?','كيف أوصل لفارس نجد؟')]],player:[['recap',T('Match recap','ملخص المباراة')],['chal',T('Next challenges','التحديات القادمة')]],
   opp:[['next',T('Next match','المباراة القادمة')]],
   hist:[['tro',T('Trophy cabinet','خزانة البطولات')],['leg',T('Legends','الأساطير')]],leg:[['hist',T('Club history','تاريخ النادي')],['player',T('Know the player','اعرف اللاعب')]],tro:[['hist',T('Club history','تاريخ النادي')],['sq',T('This season’s squad','فريق الموسم')]],
   sq:[['player',T('Know the player','اعرف اللاعب')],['acad',T('Next generation','الجيل القادم')]],acad:[['sq',T('This season’s squad','فريق الموسم')]],
   kit:[['size',T('Find my size','اعرف مقاسي')],['pers',T('Name & number','الاسم والرقم')]],size:[['kit',T('New home kit','طقم الأرض الجديد')],['pers',T('Name & number','الاسم والرقم')]],gift:[['deal',T('Member deals','عروض الأعضاء')],['kit',T('New home kit','طقم الأرض الجديد')]],
-  deal:[['gold',T('How do I reach Gold?','كيف أوصل للذهبي؟')],['gift',T('Gift ideas','أفكار هدايا')]],pers:[['size',T('Find my size','اعرف مقاسي')]],ord:[['gift',T('Gift ideas','أفكار هدايا')]],
+  deal:[['gold',T('How do I reach Najd Knight?','كيف أوصل لفارس نجد؟')],['gift',T('Gift ideas','أفكار هدايا')]],pers:[['size',T('Find my size','اعرف مقاسي')]],ord:[['gift',T('Gift ideas','أفكار هدايا')]],
   tix:[['get',T('Getting there','الوصول للملعب')],['next',T('Next match','المباراة القادمة')]],tbl:[['next',T('Next match','المباراة القادمة')],['recap',T('Last match recap','ملخص آخر مباراة')]],lu:[['opp',T('About Al-Okhdood','عن الأخدود')],['tix',T('Best seats left','أفضل المقاعد المتبقية')]],get:[['next',T('Next match','المباراة القادمة')]],gold:[['chal',T('Next challenges','التحديات القادمة')]]}[k]||[]);
 const HMA=k=>{const row=(th,t,s2,r)=>`<div class="hr">${th}<span><b>${t}</b><small>${s2}</small></span>${r||''}</div>`;
  return ({
@@ -1823,9 +1823,9 @@ const HMA=k=>{const row=(th,t,s2,r)=>`<div class="hr">${th}<span><b>${t}</b><sma
    <div class="gl">${[["Ronaldo","12’, 67’"],["Mané","34’"],["Félix","58’"],["Wesley","81’"]].map(([n,m])=>`<span>${I('football','','font-size:13px')}${n} <small>${m}</small></span>`).join('')}</div>
    <div class="st">${[[T('Possession','الاستحواذ'),61],[T('Shots','التسديدات'),68],[T('Passes','التمريرات'),64]].map(([l,v])=>`<div><small>${l}</small><i class="hbar"><i style="width:${v}%"></i></i><b>${v}%</b></div>`).join('')}</div></div>
    <p>${T('Eight goals, one winner. Ronaldo scored twice and Wesley sealed it 9 minutes after coming on.','ثمانية أهداف وفائز واحد. رونالدو سجّل هدفين وويسلي حسمها بعد ٩ دقائق من دخوله.')}</p>`,
- pts:`<div class="hc2 hmx"><div class="hpb">${BKPT}<span><b>2,350</b><small>${T('points · Silver member','نقطة · عضو فضي')}</small></span></div>
-   <div class="st"><div><small>${T('To Gold','للذهبي')}</small><i class="hbar"><i style="width:60%"></i></i><b>6/10</b></div></div></div>
-   <p>${T('Attend 4 more matches this season to reach Gold. Scanning your ticket at the gate gives +200 each time.','احضر ٤ مباريات زيادة هالموسم وتوصل للذهبي. مسح تذكرتك عند البوابة يعطيك ٢٠٠ نقطة كل مرة.')}</p>`,
+ pts:`<div class="hc2 hmx"><div class="hpb">${BKPT}<span><b>2,350</b><small>${T('points · Al Alami member','نقطة · عضو العالمي')}</small></span></div>
+   <div class="st"><div><small>${T('To Najd Knight','لفارس نجد')}</small><i class="hbar"><i style="width:60%"></i></i><b>6/10</b></div></div></div>
+   <p>${T('Attend 4 more matches this season to reach Najd Knight. Scanning your ticket at the gate gives +200 each time.','احضر ٤ مباريات زيادة هالموسم وتوصل لفارس نجد. مسح تذكرتك عند البوابة يعطيك ٢٠٠ نقطة كل مرة.')}</p>`,
  player:`<div class="hc2 hmx hpl"><span class="pa" style="background-image:url('img/players-art/7.png')"></span><span class="pi"><small>#7 · ${T('Forward','مهاجم')}</small><b>Cristiano Ronaldo</b>
    <span class="kv">${[[T('Goals','أهداف'),'14'],[T('Assists','صناعة'),'4'],[T('Apps','مباريات'),'13']].map(([l,v])=>`<div><small>${l}</small><b>${v}</b></div>`).join('')}</span></span></div>
    <p>${T('Top scorer in the league this season. He scored twice in the 5–3 win and has scored in 4 straight matches.','هدّاف الدوري هالموسم. سجّل هدفين في الفوز ٥–٣ وسجّل في ٤ مباريات متتالية.')}</p>`,
@@ -1839,16 +1839,16 @@ const HMA=k=>{const row=(th,t,s2,r)=>`<div class="hr">${th}<span><b>${t}</b><sma
   return `<div class="hc2 hmx hmya"><span class="big num">U19</span><span><b>${T('The future wears yellow','المستقبل أصفر')}</b><small>U19 · U17 · U15 · U13</small></span><img src="img/club/next-gen-angelo.png?v=2" alt=""></div>
   <p>${T('Rising stars in the U19 side:','نجوم صاعدة في فريق تحت ١٩:')}</p><div class="hc2">${ys.map(y=>row(`<span class="ic num" style="font-weight:900">${y.num}</span>`,y.n,`${typeof POS!=='undefined'?POS[y.p]:y.p} · ${T('Age','العمر')} ${y.age}`,`<em>${y.st[1][1]} ${y.st[1][0].toLowerCase()}</em>`)).join('')}</div>
   ${fx?`<div class="hc2 hmx"><div class="kv">${[[T('Next match','المباراة القادمة'),fx[0]],[T('Opponent','الخصم'),fx[1]],[T('League','الدوري'),me>=0?`${me+1}${T('st','')} · ${tb[me][1]} ${T('pts','ن')}`:'']].map(([l,v])=>`<div><small>${l}</small><b>${v}</b></div>`).join('')}</div></div>`:''}`})()}`,
- kit:`<div class="hc2">${row(`<span class="th" style="background-image:url('img/kit-home-front.jpg')"></span>`,T('Home kit 25/26','طقم الأرض ٢٥/٢٦'),T('Yellow with navy trim · in stock','أصفر بحواف كحلية · متوفر'),`<em>SAR 399</em>`)}${row(`<span class="th" style="background-image:url('img/kit-kids.jpg')"></span>`,T('Kids home kit','طقم الأرض للأطفال'),T('Ages 4–14','من ٤ إلى ١٤ سنة'),`<em>SAR 249</em>`)}</div><p>${T('As a Silver member you get 10% off and earn +40 points on the home kit.','كعضو فضي لك خصم ١٠٪ وتكسب ٤٠ نقطة على طقم الأرض.')}</p>`,
+ kit:`<div class="hc2">${row(`<span class="th" style="background-image:url('img/kit-home-front.jpg')"></span>`,T('Home kit 25/26','طقم الأرض ٢٥/٢٦'),T('Yellow with navy trim · in stock','أصفر بحواف كحلية · متوفر'),`<em>SAR 399</em>`)}${row(`<span class="th" style="background-image:url('img/kit-kids.jpg')"></span>`,T('Kids home kit','طقم الأرض للأطفال'),T('Ages 4–14','من ٤ إلى ١٤ سنة'),`<em>SAR 249</em>`)}</div><p>${T('As an Al Alami member you get 10% off and earn +40 points on the home kit.','كعضو العالمي لك خصم ١٠٪ وتكسب ٤٠ نقطة على طقم الأرض.')}</p>`,
  size:`<div class="hc2 hmx"><div class="kv">${[[T('Your usual','مقاسك المعتاد'),'M'],[T('Fit','القصة'),T('Slim','ضيّق')],[T('Suggested','المقترح'),'L']].map(([l,v])=>`<div><small>${l}</small><b>${v}</b></div>`).join('')}</div></div><p>${T('This season’s shirt runs slim. Most fans who wear M in your last order went for L.','قميص هالموسم قصته ضيقة. أغلب اللي يلبسون M أخذوا L.')}</p>`,
  gift:`<p>${T('Popular gifts this week:','أكثر الهدايا طلبًا هالأسبوع:')}</p><div class="hc2">${[['img/kit-kids.jpg',T('Kids home kit','طقم الأرض للأطفال'),'SAR 249'],['img/kit-crest.jpg',T('Crest scarf','وشاح الشعار'),'SAR 89'],['img/kit-home-back.jpg',T('Shirt with their name','قميص باسمه'),'SAR 459']].map(([i,t,p])=>row(`<span class="th" style="background-image:url('${i}')"></span>`,t,T('Gift wrap available','تغليف هدية متوفر'),`<em>${p}</em>`)).join('')}</div>`,
- deal:`<div class="hc2 hmx"><div class="hpb">${BKPT}<span><b>10%</b><small>${T('Silver member discount','خصم العضو الفضي')}</small></span></div></div><p>${T('You can also pay with points: 2,350 points covers SAR 117 of your order. Gold members get 20% off.','وتقدر تدفع بالنقاط: ٢٣٥٠ نقطة تغطي ١١٧ ريال من طلبك. الأعضاء الذهبيين لهم خصم ٢٠٪.')}</p>`,
+ deal:`<div class="hc2 hmx"><div class="hpb">${BKPT}<span><b>10%</b><small>${T('Al Alami member discount','خصم عضو العالمي')}</small></span></div></div><p>${T('You can also pay with points: 2,350 points covers SAR 117 of your order. Najd Knight members get 20% off.','وتقدر تدفع بالنقاط: ٢٣٥٠ نقطة تغطي ١١٧ ريال من طلبك. أعضاء فارس نجد لهم خصم ٢٠٪.')}</p>`,
  pers:`<div class="hc2">${row(`<span class="th" style="background-image:url('img/kit-home-back.jpg')"></span>`,T('Name & number print','طباعة الاسم والرقم'),T('Official league font · ready in 3 days','الخط الرسمي للدوري · جاهز خلال ٣ أيام'),`<em>+SAR 60</em>`)}</div><p>${T('Most popular this week: SARA 7, then RONALDO 7.','الأكثر طلبًا هالأسبوع: SARA 7 ثم RONALDO 7.')}</p>`,
  ord:`<div class="hc2">${row(`<span class="ic">${I('box','','font-size:18px')}</span>`,T('Order #NS-20418 · Home kit','طلب #NS-20418 · طقم الأرض'),T('Out for delivery · arrives today by 9 pm','في الطريق · يوصل اليوم قبل ٩ م')+`<i class="hbar"><i style="width:80%"></i></i>`)}</div>`,
  tix:`<p>${T('Best seats still open for vs Al-Okhdood:','أفضل المقاعد المتاحة ضد الأخدود:')}</p><div class="hc2">${[[T('West stand · Category 1','المدرج الغربي · فئة ١'),T('Halfway line · 42 left','منتصف الملعب · ٤٢ متبقي'),'SAR 150'],[T('East stand · Category 2','المدرج الشرقي · فئة ٢'),T('Behind the bench · 120 left','خلف الدكة · ١٢٠ متبقي'),'SAR 90'],[T('North curve · Fans','المنحنى الشمالي · الجماهير'),T('With the ultras · 300 left','مع الألتراس · ٣٠٠ متبقي'),'SAR 40']].map(([t,s2,p])=>row(`<span class="ic">${I('ticket','','font-size:18px')}</span>`,t,s2,`<em>${p}</em>`)).join('')}</div>`,
  tbl:`<div class="hc2">${[['1',T('Al Hilal','الهلال'),'31'],['2',T('Al Nassr','النصر'),'29'],['3',T('Al Ittihad','الاتحاد'),'26'],['4',T('Al Ahli','الأهلي'),'24']].map(([n,t,p])=>row(`<span class="ic" style="font-weight:900">${n}</span>`,t,T('12 played','١٢ مباراة'),`<em>${p} ${T('pts','ن')}</em>`)).join('')}</div><p>${T('Two points off the top. A win on Tuesday and a Hilal slip puts Al Nassr first.','نقطتين عن الصدارة. فوز الثلاثاء وتعثر الهلال يحط النصر في الصدارة.')}</p>`,
  lu:`<div class="hc2 hmx"><small class="cp">${T('Predicted 4-2-3-1 · vs Al-Okhdood','المتوقعة ٤-٢-٣-١ · ضد الأخدود')}</small><div class="gl">${['Bento','Laporte','Simakan','Boushal','Telles','Brozović','Al-Khaibari','Mané','Félix','Wesley','Ronaldo'].map(n=>`<span>${n}</span>`).join('')}</div></div><p>${T('Ronaldo leads the line after his double last week.','رونالدو يقود الهجوم بعد هدفيه الأسبوع الماضي.')}</p>`,
- gold:`<p>${T('You need 6 of 10 matches attended — you’re at 6 of 10 this season, so 4 more home matches gets you Gold, plus 48-hour early tickets and 20% off in the shop.','تحتاج تحضر ١٠ مباريات — حضرت ٦، يعني ٤ مباريات زيادة وتصير ذهبي، مع تذاكر مبكرة ٤٨ ساعة وخصم ٢٠٪ في المتجر.')}</p>`
+ gold:`<p>${T('You need 6 of 10 matches attended — you’re at 6 of 10 this season, so 4 more home matches gets you Najd Knight, plus 48-hour early tickets and 20% off in the shop.','تحتاج تحضر ١٠ مباريات — حضرت ٦، يعني ٤ مباريات زيادة وتصير فارس نجد، مع تذاكر مبكرة ٤٨ ساعة وخصم ٢٠٪ في المتجر.')}</p>`
  })[k]||`<p>${ASKA(k)}</p>`};
 function hmRich(k,label){const o=document.querySelector('#live .hmov');if(!o)return;const l=o.querySelector('.askl');o.classList.add('chat');
   l.querySelectorAll('.hfu').forEach(e=>e.remove());

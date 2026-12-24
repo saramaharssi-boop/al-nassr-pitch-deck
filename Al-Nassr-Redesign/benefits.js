@@ -76,16 +76,16 @@ const fbPips=(k,big)=>{const b=fbB(k),u=FB().used[k]||0;if(b.of+fbX(k)<2)return 
 const fbLeftTx=k=>{const b=fbB(k),f=fbFree(k);return `${f} ${T('of','من')} ${b.of} ${T('left','متبقي')}`};
 
 /* ---------------- entry points (Nassr Club hub + Rewards) ---------------- */
-const fbPerks=()=>`<div class="px fbperk"><small>${I('crown','','font-size:14px')}${T('Always on with Silver','دائمًا مع الفضي')}</small><div>${[['ticket',T('Early tickets','تذاكر مبكرة')],['sale',T('10% off shop','خصم ١٠٪')],['hand-stars',T('Events','فعاليات')]].map(([i,l])=>`<span>${I(i,'','font-size:18px')}${l}</span>`).join('')}</div></div>`;
+const fbPerks=()=>`<div class="px fbperk"><small>${I('crown','','font-size:14px')}${T('Always on with Al Alami','دائمًا مع العالمي')}</small><div>${[['ticket',T('Early tickets','تذاكر مبكرة')],['sale',T('10% off shop','خصم ١٠٪')],['hand-stars',T('Events','فعاليات')]].map(([i,l])=>`<span>${I(i,'','font-size:18px')}${l}</span>`).join('')}</div></div>`;
 window.fbHub=function(){const m=FB().m,L=FBL(),ord=[...L.filter(b=>fbSt(b.k)!=='out'),...L.filter(b=>fbSt(b.k)==='out')];
   return `<div class="lysh"><div><h3>${T('Your rewards','مكافآتك')}</h3><small class="qmeta">${fbFreeTot()} ${T(`of ${fbTot()} free left · renews ${fbR(m)}`,`من ${fbTot()} مجانية · تتجدد ${fbR(m)}`)}</small></div><a class="tap lyar" aria-label="See all" data-go="fb">${CH('r',20)}</a></div>
   <div class="fbrail" data-kx="fbrail">${ord.map(b=>fbGc(b)).join('')}<button class="fbrall tap" data-go="fb">${CH('r',22)}<span>${T('See all','عرض الكل')}</span></button></div>`};
 window.fbRewards=function(){const m=FB().m;
   return `<div class="lysh"><div><small>${T('Free every month · renews','مجانًا كل شهر · تتجدد')} ${fbR(m)}</small><h3>${T('Your rewards','مكافآتك')}</h3></div><a class="tap lyar" aria-label="See all" data-go="fb">${CH('r',20)}</a></div>
   <div class="px fbrw">${FBL().slice(0,3).map(b=>`<button class="tap ${fbSt(b.k)}" data-fbk="${b.k}" data-go="fbd">${b.img?`<span class="fbrp"${fbBg(b.img)} style="background-image:url('${b.img}')"></span>`:`<span class="fbrp lg" style="--pc:${b.pc}">${fbLogo(b,40)}</span>`}<span class="pl">${fbLogo(b,18)}${b.p}</span><b>${b.t}</b><small>${fbLeftTx(b.k)}</small>${fbPips(b.k)}</button>`).join('')}</div>
-  <div class="lysh"><div><small>${T('Always on · no limits','دائمًا · بدون حد')}</small><h3>${T('Silver perks','مزايا الفضي')}</h3></div></div>
+  <div class="lysh"><div><small>${T('Always on · no limits','دائمًا · بدون حد')}</small><h3>${T('Al Alami perks','مزايا العالمي')}</h3></div></div>
   <div class="px"><div class="fbsil">${[['ticket',T('Early ticket access','حجز مبكر للتذاكر'),T('Book 24 h before general sale','احجز قبل البيع العام بـ٢٤ ساعة')],['sale',T('10% off in the shop','خصم ١٠٪ بالمتجر'),T('Every order, all year','كل طلب، طول السنة')],['hand-stars',T('Exclusive events','فعاليات حصرية'),T('Members’ nights and open training','ليالي الأعضاء والتمارين المفتوحة')]].map(([i,t,d])=>`<div>${I(i,'','font-size:22px')}<span><b>${t}</b><small>${d}</small></span></div>`).join('')}
-    <p>${T('Reach Gold to add walk-out draws, meet the players and VIP upgrades.','وصّل للذهبي وتنضاف سحوبات النزول للملعب ومقابلة اللاعبين وترقيات VIP.')}</p></div></div>`};
+    <p>${T('Reach Najd Knight to add walk-out draws, meet the players and VIP upgrades.','وصّل لفارس نجد وتنضاف سحوبات النزول للملعب ومقابلة اللاعبين وترقيات VIP.')}</p></div></div>`};
 
 /* ---------------- 2 · overview ---------------- */
 function fbCard(b){const s=fbSt(b.k),x=fbX(b.k);
@@ -407,19 +407,19 @@ try{[...new Set(FBL().flatMap(b=>[b.img,b.logo]).filter(Boolean))].forEach(src=>
 
 /* ---------------- tier benefits sheet (Nassr Club tier cards → 'Learn about benefits') ---------------- */
 window.TIERBEN=()=>({
- blue:{n:T('Bronze','برونزي'),ic:'shield-star',inc:'',st:'done',rows:[
+ blue:{n:T('Al Shams','الشمس'),ic:'shield-star',inc:'',st:'done',rows:[
   ['star',T('Earn points','اكسب نقاط'),T('At every match, prediction, quiz and shop order','في كل مباراة وتوقّع ومسابقة وطلب من المتجر')],
   ['cup-star',T('Challenges & leaderboard','التحديات والترتيب'),T('Weekly quests and the fan league table','مهام أسبوعية وجدول ترتيب المشجعين')],
   ['gift',T('Birthday gift','هدية عيد ميلادك'),T('A surprise from the club every year','مفاجأة من النادي كل سنة')]]},
- silver:{n:T('Silver','فضي'),ic:'medal-ribbons-star',inc:T('Everything in Bronze, plus','كل مزايا البرونزي، وفوقها'),st:'cur',rows:[
+ silver:{n:T('Al Alami','العالمي'),ic:'medal-ribbons-star',inc:T('Everything in Al Shams, plus','كل مزايا الشمس، وفوقها'),st:'cur',rows:[
   ['ticket',T('Early ticket access','حجز مبكر للتذاكر'),T('Book 24 h before general sale','احجز قبل البيع العام بـ٢٤ ساعة')],
   ['sale',T('10% off in the shop','خصم ١٠٪ بالمتجر'),T('Every order, all year','كل طلب، طول السنة')],
   ['hand-stars',T('Exclusive events','فعاليات حصرية'),T('Members’ nights and open training','ليالي الأعضاء والتمارين المفتوحة')]]},
- gold:{n:T('Gold','ذهبي'),ic:'crown',inc:T('Everything in Silver, plus','كل مزايا الفضي، وفوقها'),st:'lock',rows:[
+ gold:{n:T('Najd Knight','فارس نجد'),ic:'crown',inc:T('Everything in Al Alami, plus','كل مزايا العالمي، وفوقها'),st:'lock',rows:[
   ['ticket',T('First access to tickets','أول من يحجز التذاكر'),T('Book 48 h before general sale','احجز قبل البيع العام بـ٤٨ ساعة')],
   ['sale',T('20% off in the shop','خصم ٢٠٪ بالمتجر'),T('Every order, all year','كل طلب، طول السنة')],
   ['flag',T('Walk-out draws','سحوبات النزول للملعب'),T('A chance for your child to walk out with the team','فرصة لطفلك ينزل مع الفريق')],
-  ['users-group-rounded',T('Meet the players','قابل اللاعبين'),T('Signing sessions for Gold members','جلسات توقيع لأعضاء الذهبي')],
+  ['users-group-rounded',T('Meet the players','قابل اللاعبين'),T('Signing sessions for Najd Knight members','جلسات توقيع لأعضاء فارس نجد')],
   ['star-shine',T('VIP upgrades','ترقيات VIP'),T('Seat upgrades when available','ترقية المقعد عند التوفر')]]}
 });
 function tierBenHTML(k){const t=window.TIERBEN()[k];if(!t)return'';

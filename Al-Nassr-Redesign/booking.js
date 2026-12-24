@@ -37,7 +37,7 @@ function bk(){const B=BK();
    <div class="bkteams">${card('nas',crest(64),'Al Nassr')}${card('okh','<img src="img/al-okhdood.svg" width="64" height="64" alt="">','Al-Okhdood')}</div>
    <p class="bkwarn">${I('info-circle','','font-size:16px')}${T('You can’t change this later','ما تقدر تغيّر اختيارك بعدين')}</p>
    <label class="bkchk tap" data-bkok><span class="bx ${B.ok?'on':''}">${B.ok?BKCK:''}</span><span><b>${T('I understand','أفهم')}</b> ${T('that I can only book seats in my team’s sections.','إني أقدر أحجز بس في مدرجات فريقي.')}</span></label>
-   ${B.team==='nas'?`<div class="bkperk">${I('crown','','font-size:16px')}<span>${T('Silver member · presale is open for you','عضو فضي · الحجز المبكر مفتوح لك')}</span></div>`:''}
+   ${B.team==='nas'?`<div class="bkperk">${I('crown','','font-size:16px')}<span>${T('Al Alami member · presale is open for you','عضو العالمي · الحجز المبكر مفتوح لك')}</span></div>`:''}
   </div>
   <div class="bkft"><button class="btn y full tap" data-bkgo="bks" ${B.team&&B.ok?'':'disabled'}>${T('Select tickets','اختر التذاكر')}</button></div></div>`}
 

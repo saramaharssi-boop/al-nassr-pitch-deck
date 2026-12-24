@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home points card · compact iterations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
+<style>
+:root{--n0:#080D20;--n1:#111A33;--n2:#1A2544;--bd:#26324F;--t1:#fff;--t2:#B7C1D6;--t3:#8998B5;--ink:#080D20;--baby:#89CFF0;
+  --grad:linear-gradient(90deg,#BFE6FF 0%,#89CFF0 30%,#4D8DFF 70%,#1E5BFF 100%);
+  --silver:linear-gradient(115deg,#F2F5FA 0%,#C9D1DF 34%,#E9EDF4 52%,#A9B3C6 78%,#7F8AA1 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#05081A;color:var(--t1);font-family:Archivo,system-ui,sans-serif;padding:48px 40px 80px}
+.num{font-variant-numeric:tabular-nums}
+header.pg{max-width:1240px;margin:0 auto 32px}
+header.pg small{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--t3)}
+header.pg h1{font-size:40px;font-weight:900;font-style:italic;font-stretch:72%;text-transform:uppercase;margin:6px 0 10px}
+header.pg p{max-width:760px;color:var(--t2);font-size:15px;line-height:1.55}
+header.pg a{color:var(--baby)}
+.grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:24px}
+.it{background:#0A1028;border:1px solid var(--bd);border-radius:22px;padding:20px 20px 22px}
+.it>.lb{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.it>.lb b{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--n2);font-size:13px;font-weight:900}
+.it>.lb span{font-size:16px;font-weight:800}
+.it>.lb em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:700;color:var(--t3)}
+.it>.why{font-size:12.5px;color:var(--t3);line-height:1.5;margin-bottom:16px;min-height:38px}
+.stage{background:var(--n0);border-radius:18px;padding:16px 14px;display:flex;justify-content:center}
+.card{width:350px}
+.bar{height:5px;border-radius:3px;background:var(--n2);overflow:hidden}.bar>i{display:block;height:100%;border-radius:3px;background:var(--grad)}
+.medal{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#C9D1DF 45%,#7F8AA1);color:#2A3550;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.chev{flex:none;color:var(--t3);font-size:18px}
+.c1{display:flex;align-items:center;gap:12px;height:68px;padding:0 14px;border-radius:18px;background:var(--n1);border:1px solid var(--bd)}
+.c1 .mid{flex:1;min-width:0}
+.c1 .t{display:flex;justify-content:space-between;align-items:baseline}
+.c1 b{font-size:19px;font-weight:900}.c1 b small{font-size:12px;color:var(--t3);font-weight:700;margin-left:3px}
+.c1 em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--t3)}
+.c1 .bar{margin-top:7px}
+.c2{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;height:64px;padding:0 16px;border-radius:16px;background:var(--silver);color:var(--ink)}
+.c2::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.5) 50%,transparent 60%);transform:translateX(-100%);animation:sh 5s 1s ease-in-out infinite}
+@keyframes sh{0%{transform:translateX(-100%)}35%,100%{transform:translateX(100%)}}
+.c2 .crest{width:34px;height:34px;flex:none}
+.c2 .mid{flex:1;min-width:0}
+.c2 small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#4A5570}
+.c2 b{font-size:22px;font-weight:900;font-stretch:72%;line-height:1}
+.c2 .nx{flex:none;text-align:right;font-size:11.5px;font-weight:700;color:#3A4560;line-height:1.3}
+.c2 .nx b{display:block;font-size:14px;font-stretch:100%;color:var(--ink)}
+.c3{display:flex;align-items:center;gap:12px;height:76px;padding:0 14px;border-radius:18px;background:var(--n1);border:1px solid var(--bd)}
+.c3 .rg{position:relative;width:50px;height:50px;flex:none}
+.c3 .rg svg{position:absolute;inset:0}
+.c3 .rg iconify-icon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:20px;color:#C9D1DF}
+.c3 .mid{flex:1;min-width:0}
+.c3 b{display:block;font-size:19px;font-weight:900}.c3 small{display:block;font-size:12px;color:var(--t3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c3 .fl{flex:none;display:flex;align-items:center;gap:4px;height:30px;padding:0 10px;border-radius:999px;background:rgba(77,141,255,.14);color:#BFE6FF;font-size:12.5px;font-weight:800}
+.c4{display:grid;grid-template-columns:1.3fr 1fr 1fr;height:70px;border-radius:18px;background:var(--n1);border:1px solid var(--bd);overflow:hidden}
+.c4>div{display:flex;flex-direction:column;justify-content:center;padding:0 14px}
+.c4>div+div{border-left:1px solid var(--bd)}
+.c4 small{font-size:11px;font-weight:700;color:var(--t3)}
+.c4 b{font-size:19px;font-weight:900;margin-top:2px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.c4 b iconify-icon{font-size:16px;color:var(--baby)}
+.c4 .p b{font-size:22px}
+.c5{display:flex;align-items:center;gap:12px;height:76px;padding:0 12px 0 10px;border-radius:18px;background:var(--n1);border:1px solid var(--bd)}
+.c5 .th{width:56px;height:56px;flex:none;border-radius:14px;background:#1A2544 center 15%/cover}
+.c5 .mid{flex:1;min-width:0}
+.c5 small{display:block;font-size:11px;font-weight:700;color:var(--t3)}
+.c5 b{display:block;font-size:14.5px;font-weight:800;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c5 .bar{margin-top:7px}
+.c5 .pt{flex:none;text-align:right}.c5 .pt b{font-size:16px;font-weight:900}.c5 .pt small{font-size:11px}
+.c6{height:88px;padding:12px 14px;border-radius:18px;background:var(--n1);border:1px solid var(--bd)}
+.c6 .t{display:flex;align-items:baseline;justify-content:space-between}
+.c6 .t b{font-size:20px;font-weight:900}.c6 .t b small{font-size:12px;color:var(--t3);font-weight:700;margin-left:3px}
+.c6 .t span{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--silver);color:var(--ink)}
+.c6 .sg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:10px}
+.c6 .sg>i{height:5px;border-radius:3px;background:var(--n2);overflow:hidden}.c6 .sg>i>i{display:block;height:100%;background:var(--grad)}
+.c6 .lg{white-space:nowrap;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px;font-size:10.5px;font-weight:700;color:var(--t3)}
+.c6 .lg span:last-child{color:var(--t2)}
+.c7{display:flex;align-items:center;gap:10px;height:60px;padding:0 8px 0 14px;border-radius:999px;background:linear-gradient(110deg,#1E3E9E,#122A6E 60%,#0E1F55);border:1px solid rgba(137,207,240,.25)}
+.c7 iconify-icon.st{font-size:22px;color:#BFE6FF}
+.c7 b{font-size:18px;font-weight:900;white-space:nowrap}.c7 b small{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.65);margin-left:3px}
+.c7 .bar{flex:1;background:rgba(255,255,255,.14)}
+.c7 .go{flex:none;height:44px;padding:0 14px;border-radius:999px;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);font-size:12.5px;font-weight:800;white-space:nowrap}
+.note{max-width:1240px;margin:28px auto 0;color:var(--t3);font-size:12.5px;line-height:1.6}
+</style>
+</head>
+<body>
+<header class="pg">
+  <small>Al Nassr app · Home</small>
+  <h1>Points card · compact round</h1>
+  <p>Seven shorter versions, each 60–88px tall (today’s card is about 190px). They keep the key facts: 2,350 points, Silver, 650 to the next reward, and the streak where it fits. The first round is still at <a href="points-card-iterations-v1.html">points-card-iterations-v1.html</a>.</p>
+</header>
+<div class="grid">
+ <section class="it"><div class="lb"><b>1</b><span>One-line strip</span><em>68px</em></div>
+  <p class="why">The leanest version: medal, points, progress and the next reward in one row. Tap through for details.</p>
+  <div class="stage"><div class="card c1"><span class="medal"><iconify-icon icon="solar:medal-ribbons-star-bold" style="font-size:20px"></iconify-icon></span>
+   <div class="mid"><div class="t"><b class="num">2,350<small>pts</small></b><em>650 to video call</em></div><div class="bar"><i style="width:78%"></i></div></div>
+   <iconify-icon class="chev" icon="solar:alt-arrow-right-linear"></iconify-icon></div></div></section>
+ <section class="it"><div class="lb"><b>2</b><span>Silver slim bar</span><em>64px</em></div>
+  <p class="why">Keeps today’s silver look but as a thin bar with a slow shine. The next reward sits on the right.</p>
+  <div class="stage"><div class="card c2"><img class="crest" src="img/al-nassr.svg" alt="">
+   <div class="mid"><small>Silver member</small><b class="num">2,350 pts</b></div>
+   <div class="nx"><b>650 to go</b>video call with players</div></div></div></section>
+ <section class="it"><div class="lb"><b>3</b><span>Ring + streak</span><em>76px</em></div>
+  <p class="why">A small ring around the medal shows progress. The streak is a chip, so it doesn’t need its own row.</p>
+  <div class="stage"><div class="card c3"><span class="rg"><svg viewBox="0 0 50 50"><defs><linearGradient id="r3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BFE6FF"/><stop offset=".5" stop-color="#4D8DFF"/><stop offset="1" stop-color="#1E5BFF"/></linearGradient></defs><g transform="rotate(-90 25 25)" fill="none" stroke-width="5" stroke-linecap="round"><circle cx="25" cy="25" r="21" stroke="#1A2544"/><circle cx="25" cy="25" r="21" stroke="url(#r3)" stroke-dasharray="131.9" stroke-dashoffset="29"/></g></svg><iconify-icon icon="solar:medal-ribbons-star-bold"></iconify-icon></span>
+   <div class="mid"><b class="num">2,350 pts</b><small>Silver · 650 to video call with players</small></div>
+   <span class="fl">🔥 4 wks</span></div></div></section>
+ <section class="it"><div class="lb"><b>4</b><span>Three stats</span><em>70px</em></div>
+  <p class="why">Three numbers side by side, like a stats bar: points, streak and pending. Very quick to scan.</p>
+  <div class="stage"><div class="card c4">
+   <div class="p"><small>Silver points</small><b class="num">2,350</b></div>
+   <div><small>Streak</small><b><iconify-icon icon="solar:fire-bold"></iconify-icon>4 wks</b></div>
+   <div><small>Pending</small><b class="num">+200</b></div></div></div></section>
+ <section class="it"><div class="lb"><b>5</b><span>Next reward row</span><em>76px</em></div>
+  <p class="why">Leads with what you’re saving for, as a small photo. Points sit on the right.</p>
+  <div class="stage"><div class="card c5"><span class="th" style="background-image:url('img/players-art/7.png')"></span>
+   <div class="mid"><small>Next reward</small><b>Video call with players</b><div class="bar"><i style="width:78%"></i></div></div>
+   <div class="pt"><b class="num">2,350</b><small>650 to go</small></div></div></div></section>
+ <section class="it"><div class="lb"><b>6</b><span>Segmented ladder</span><em>88px</em></div>
+  <p class="why">The bar is split into the three rewards, so you can see two are done and the third is close.</p>
+  <div class="stage"><div class="card c6">
+   <div class="t"><b class="num">2,350<small>pts</small></b><span>Silver</span></div>
+   <div class="sg"><i><i style="width:100%"></i></i><i><i style="width:100%"></i></i><i><i style="width:57%"></i></i></div>
+   <div class="lg"><span>Signed shirt ✓</span><span>Training visit ✓</span><span>Video call · 650 left</span></div></div></div></section>
+ <section class="it"><div class="lb"><b>7</b><span>Blue pill</span><em>60px</em></div>
+  <p class="why">A rounded pill in the new blue, with a button on the right that opens rewards. It matches the shape of the nav bar.</p>
+  <div class="stage"><div class="card c7"><iconify-icon class="st" icon="solar:star-bold"></iconify-icon><b class="num">2,350<small>pts</small></b><div class="bar"><i style="width:78%"></i></div><span class="go">Rewards<iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon></span></div></div></section>
+</div>
+<p class="note">The reward names (signed shirt, training visit) and the numbers are placeholders, like in the prototype. Mobbin needs a login, so these patterns come from apps I know, not from specific Mobbin screens.</p>
+</body>
+</html>

@@ -14,7 +14,7 @@ const D={
 'The under-19s confirmed the title with two rounds left after goals from Faisal Al-Otaibi and Rayan Al-Dossari.':'فريق تحت ١٩ ضمن اللقب قبل جولتين من النهاية بأهداف فيصل العتيبي وريان الدوسري.',
 'Three players from the squad have already trained with the first team this season.':'ثلاثة لاعبين من الفريق تدربوا مع الفريق الأول هذا الموسم.',
 'The club will host members at Al-Awwal Park for a season review with players, coaching staff and club legends.':'النادي بيستضيف الأعضاء في الأول بارك لمراجعة الموسم مع اللاعبين والجهاز الفني وأساطير النادي.',
-'Registration opens in the app for Gold and Platinum members first.':'التسجيل يفتح في التطبيق لأعضاء الذهبي والبلاتيني أولًا.',
+'Registration opens in the app for Najd Knight members first.':'التسجيل يفتح في التطبيق لأعضاء فارس نجد أولًا.',
 'It was a small gesture that said a lot about the dressing room: the captain gave the match ball to the youngest player on the pitch.':'لفتة بسيطة قالت الكثير عن غرفة الملابس: القائد أعطى كرة المباراة لأصغر لاعب في الملعب.',
 'Players describe a squad where senior names set the standard and young players are given space to grow.':'اللاعبين يوصفون فريق فيه الكبار يرفعون المعيار، والصغار يلقون مساحة يكبرون فيها.',
 'Asked about the 1,000-goal mark, Ronaldo smiled: the next goal is always the most important one.':'لما انسأل عن رقم الألف هدف، ابتسم رونالدو: الهدف الجاي دايمًا هو الأهم.',
