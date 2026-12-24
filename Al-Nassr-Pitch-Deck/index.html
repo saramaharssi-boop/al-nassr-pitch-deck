@@ -843,6 +843,8 @@ body[data-dir="f"] .anat + .vis2.on .vsh{animation:vshin 1.6s 1s both}@keyframes
 .pmeth{display:flex;gap:8px;margin:12px 0 4px}.pmeth span{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 6px;border-radius:12px;border:1px solid #d7dcea;font-size:14px;font-weight:800;color:#0b1430}.pmeth span.on{border:2px solid var(--n0);background:#f3f5fb}.pmeth i{width:18px;height:18px;background:#0b1430;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}.pmeth .wal.sm{width:22px;height:17px}
 /* close: AI-style entrance, Nassr colours */
 .clgr{position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 25%,rgba(23,70,199,.45),transparent 65%),radial-gradient(50% 50% at 50% 30%,rgba(255,223,0,.10),transparent 60%),linear-gradient(170deg,#0a1440,#080D20 55%,#050816)}
+/* background reaches past the 16:9 frame so wide or tall windows show no black edges */
+.clz{overflow:visible}.clz .clgr{inset:-600px -1100px;background:radial-gradient(28% 33% at 50% 38%,rgba(23,70,199,.45),transparent 65%),radial-gradient(23% 24% at 50% 40.5%,rgba(255,223,0,.10),transparent 60%),linear-gradient(170deg,#0a1440,#080D20 55%,#050816)}
 .clblob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
 .clblob.b1{width:700px;height:700px;left:-120px;top:420px;background:#1746C7;animation:clfl 14s ease-in-out infinite alternate}
 .clblob.b2{width:520px;height:520px;right:-80px;top:-120px;background:rgba(255,223,0,.35);animation:clfl 11s ease-in-out infinite alternate-reverse}
@@ -1231,7 +1233,8 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
 .ecocoin .chip.c1{left:-58px;top:6px}.ecocoin .chip.c2{left:-74px;bottom:58px}.ecocoin .chip.c3{right:-70px;top:30px;color:var(--hm)}.ecocoin .chip.c4{right:-62px;bottom:40px;color:var(--hm)}
 .eco.on .ecocoin .chip{animation:ecofloat 3.6s ease-in-out infinite}
 .eco.on .ecocoin .chip.c2{animation-delay:.9s}.eco.on .ecocoin .chip.c3{animation-delay:1.8s}.eco.on .ecocoin .chip.c4{animation-delay:2.7s}
-.eco.on .ecocoin .spin{animation:ecotilt 7s ease-in-out 1s infinite}
+.eco.on .ecocoin .spin{animation:ecoflip 1.5s .5s cubic-bezier(.25,.7,.3,1) both,ecotilt 7s ease-in-out 2s infinite}
+@keyframes ecoflip{0%{transform:perspective(900px) rotateY(-730deg) scale(.82)}70%{transform:perspective(900px) rotateY(-4deg) scale(1.05)}100%{transform:perspective(900px) rotateY(-10deg) scale(1)}}
 .ecocoin .spin{position:absolute;inset:0}
 @keyframes ecospin{to{transform:rotate(360deg)}}
 @keyframes ecoshine{0%{left:-60%}35%,100%{left:130%}}
