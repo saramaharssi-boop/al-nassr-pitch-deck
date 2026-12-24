@@ -1300,7 +1300,10 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
 .act .bn em{font-style:italic;font-weight:900;font-stretch:62%;font-size:22px;color:var(--c);white-space:nowrap}
 .act .bn.n1{top:281px;left:-67px}.act .bn.n2{top:399px;left:113px}.act .bn.n3{top:517px;left:-67px}.act .bn.n4{top:635px;left:113px}
 .act.on .bn{animation:bnin .6s cubic-bezier(.2,.8,.2,1) forwards,bnfloat 4.5s ease-in-out infinite}
-.act.on .bn.n1{animation-delay:.7s,1.3s}.act.on .bn.n2{animation-delay:1.1s,2.4s}.act.on .bn.n3{animation-delay:1.5s,1.9s}.act.on .bn.n4{animation-delay:1.9s,3s}
+.act.on .bn.n1{animation-delay:.7s,1.4s}.act.on .bn.n2{animation-delay:1.9s,2.6s}.act.on .bn.n3{animation-delay:3.1s,3.8s}.act.on .bn.n4{animation-delay:4.3s,5s}
+/* each callout appears right after its notification, one pair at a time */
+.slide.on.act .bco.c1{transition-delay:1.05s}.slide.on.act .bco.c2{transition-delay:2.25s}.slide.on.act .bco.c3{transition-delay:3.45s}.slide.on.act .bco.c4{transition-delay:4.65s}
+.act .bco{transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes bnfloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
 .act .bn.n2::before,.act .bn.n4::before{left:auto;right:0;border-radius:4px 0 0 4px}
 @keyframes bnin{to{opacity:1;transform:none}}
