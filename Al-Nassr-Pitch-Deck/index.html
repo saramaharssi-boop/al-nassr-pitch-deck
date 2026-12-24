@@ -1680,7 +1680,8 @@ setInterval(()=>{if(!tf.closest('.slide').classList.contains('on'))return;let sc
 /* anthem on the closing slide: audio/nassr-chant.mp3 (fans' chant, starts straight away) */
 {const cz=document.querySelector('.clz'),A=document.getElementById('anthA'),btn=cz&&cz.querySelector('.anth');if(cz&&A){const START=0;
  let want=false,fade=null;const VOL=.3;
- fetch(A.getAttribute('src')).then(r=>r.blob()).then(b=>{A.src=URL.createObjectURL(b);A.load();if(want)play()}).catch(()=>A.load()); // whole file in memory: instant start + seeking works on any server
+ const getA=()=>fetch(A.getAttribute('src')).then(r=>r.blob()).then(b=>{A.src=URL.createObjectURL(b);A.load();if(want)play()}).catch(()=>A.load()); // fetched after the deck has loaded, so the first screen is not slowed down
+ if(document.readyState==='complete')setTimeout(getA,4000);else addEventListener('load',()=>setTimeout(getA,4000)); // whole file in memory: instant start + seeking works on any server
  function play(){clearInterval(fade);A.volume=0;A.currentTime=START;A.play().catch(()=>{ // browser blocked sound until the first click/key: start on that
    const go=e=>{if(e.target.closest&&e.target.closest('.anth'))return;['pointerdown','keydown','touchstart'].forEach(t=>removeEventListener(t,go,true));if(want)play()};['pointerdown','keydown','touchstart'].forEach(t=>addEventListener(t,go,true))});fade=setInterval(()=>{A.volume=Math.min(VOL,A.volume+.03);if(A.volume>=VOL)clearInterval(fade)},80)}
  const stop=()=>{clearInterval(fade);fade=setInterval(()=>{A.volume=Math.max(0,A.volume-.03);if(A.volume<=0){clearInterval(fade);A.pause();A.currentTime=START}},60)};
@@ -1697,7 +1698,7 @@ const dv=document.querySelector('.div-vid');if(dv){const ld=()=>{if(!dv.src){dv.
 function onEnter(s){if(s.contains(tf)&&(!tf.src||tf.src==='about:blank'))tgo('s=home');if(TOUCH){if(!s.contains(tf)&&tf.src&&tf.src!=='about:blank')tf.src='about:blank';if(dv&&s.contains(dv)&&!dv.src){dv.src=dv.dataset.src;dv.load()}}S.forEach(x=>x.querySelectorAll('video').forEach(v=>{if(x===s)v.play().catch(()=>{});else v.pause()}))}
 if(location.search.includes('shot')){const m=location.hash.slice(1).split('.');show((+m[0]||1)-1,+m[1]||0)}else show(0,0) /* refresh always starts from the first slide */
 </script>
-<script src="hmorb.js?v=20261224b"></script>
+<script src="hmorb.js?v=20261224c"></script>
 <script>
 /* AI context demo: the assistant's question + shortcuts change with the tab, like the prototype */
 (()=>{const box=document.querySelector('.aictx');if(!box)return;const T=(e)=>e;
@@ -1717,8 +1718,8 @@ if(location.search.includes('shot')){const m=location.hash.slice(1).split('.');s
  if(box.classList.contains('son')){started=1;hmOrb(box.querySelector('canvas'),{n:2600})}
 })();
 </script>
-<script src="text-fx.js?v=20261224b"></script>
-<script type="module" src="phone3d.js?v=20261224b"></script>
+<script src="text-fx.js?v=20261224c"></script>
+<script type="module" src="phone3d.js?v=20261224c"></script>
 <style>
 /* slide side panel (like Google Slides), opened/closed with the burger button or T */
 #fsb{position:fixed;top:16px;left:16px;z-index:62;width:44px;height:44px;border-radius:14px;border:1px solid var(--bd);background:rgba(17,26,51,.92);cursor:pointer;display:grid;place-items:center;padding:0;transition:background .2s}

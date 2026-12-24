@@ -13,7 +13,7 @@ const NAVY = { Titanium_Brushed_Bronze: 0x1b2a55, Titanium_Polished_Edges: 0x3a4
 let gltfP = null;
 const loadPhone = () => gltfP || (gltfP = new GLTFLoader().loadAsync('vendor/phone.glb'));
 const texCache = {};
-const loadTex = (src) => texCache[src] || (texCache[src] = new THREE.TextureLoader().loadAsync(src).then((t) => { t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }));
+const loadTex = (src) => texCache[src] || (texCache[src] = new THREE.TextureLoader().setCrossOrigin(undefined).loadAsync(src).then((t) => { t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }));
 /* phones: 3D starts only on its own slide and is shut down after you leave it, drawn at screen size (memory) */
 const MOBILE = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 820;
 const PR = () => MOBILE ? Math.max(0.35, Math.min(1, Math.min(devicePixelRatio, 2) * Math.min(innerWidth / 1920, innerHeight / 1080) * 1.25)) : Math.min(devicePixelRatio, 2);
