@@ -350,6 +350,11 @@ body{position:fixed;inset:0}
 .tryph{position:absolute;right:220px;top:70px;width:430px;height:930px;border-radius:62px;background:#000;padding:12px;box-shadow:0 0 0 2px #2a3552,0 60px 120px -30px rgba(0,0,0,.9),0 0 160px rgba(23,70,199,.35)}
 .tyfr{width:406px;height:906px;border-radius:50px;overflow:hidden;background:var(--n0);clip-path:inset(0 round 50px);-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)} /* Safari: clip the app's blurred nav to the rounded screen */
 .tyfr iframe{width:390px;height:870px;border:0;transform:scale(1.041);transform-origin:0 0;display:block}
+/* poster while the live app loads, then the app fades in */
+.tyfr{background:#080D20 url(img/screens/home-v2.jpg) top center/100% auto no-repeat}
+.tyfr iframe{opacity:0;transition:opacity .5s}.tyfr.ok iframe{opacity:1}
+/* live prototype slide: fill the side edges yellow on the left, navy on the right (no black bars) */
+html:has(.tryz.on),html:has(.tryz.on) body{background:linear-gradient(90deg in oklab,#FFDF00 0%,#f5cf00 37%,#1746C7 61%,#0b1747 80%,#080D20 100%)}
 /* divider video */
 .div-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s;transform:scale(1.08)}
 .div-vid.ok~.div-sh{background:linear-gradient(0deg,rgba(8,13,32,.95) 0%,rgba(8,13,32,.55) 40%,rgba(8,13,32,.05) 75%),linear-gradient(90deg,rgba(8,13,32,.6),transparent 60%)}
@@ -1658,7 +1663,7 @@ document.querySelectorAll('[data-phone3d]').forEach(m=>{const L=m.dataset.screen
 /* try-the-app iframe */
 const tf=document.querySelector('.tyfr iframe');
 function tgo(h){tf.src=tf.dataset.base+'?r='+Date.now()+'#v=screens&'+h}
-tf.addEventListener('load',()=>{try{tf.contentWindow.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown'].includes(e.key)){e.preventDefault();tf.blur();next()}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();tf.blur();prev()}})}catch(_){}});
+tf.addEventListener('load',()=>{if(tf.src&&tf.src!=='about:blank')setTimeout(()=>tf.parentNode.classList.add('ok'),300);try{tf.contentWindow.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown'].includes(e.key)){e.preventDefault();tf.blur();next()}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();tf.blur();prev()}})}catch(_){}});
 document.querySelectorAll('.tbtns button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tbtns button').forEach(x=>x.classList.toggle('on',x===b));tgo(b.dataset.go)});
 /* keep the chip in step with the screen open in the phone */
 setInterval(()=>{if(!tf.closest('.slide').classList.contains('on'))return;let sc,lv,n;try{const w=tf.contentWindow;sc=w.eval('S.screen');lv=w.eval('S.lv');n=w.eval('LV().length')}catch(_){return}if(!sc)return;
@@ -1695,10 +1700,10 @@ setInterval(()=>{if(!tf.closest('.slide').classList.contains('on'))return;let sc
 /* divider video (phones: the video and the try-it app load only on their own slide) */
 const TOUCH=matchMedia('(pointer: coarse)').matches||Math.min(screen.width,screen.height)<820;
 const dv=document.querySelector('.div-vid');if(dv){const ld=()=>{if(!dv.src){dv.src=dv.dataset.src;dv.load()}};if(!TOUCH){if(document.readyState==='complete')ld();else addEventListener('load',ld)}dv.addEventListener('play',ld);dv.addEventListener('canplay',()=>dv.classList.add('ok'));dv.addEventListener('error',()=>dv.remove())}
-function onEnter(s){if(s.contains(tf)&&(!tf.src||tf.src==='about:blank'))tgo('s=home');if(TOUCH){if(!s.contains(tf)&&tf.src&&tf.src!=='about:blank')tf.src='about:blank';if(dv&&s.contains(dv)&&!dv.src){dv.src=dv.dataset.src;dv.load()}}S.forEach(x=>x.querySelectorAll('video').forEach(v=>{if(x===s)v.play().catch(()=>{});else v.pause()}))}
+function onEnter(s){const ti=S.indexOf(tf.closest('.slide')),si=S.indexOf(s);if((s.contains(tf)||(!TOUCH&&si>=ti-2&&si<ti))&&(!tf.src||tf.src==='about:blank'))tgo('s=home'); /* desktop: start loading the live app two slides early */if(TOUCH){if(!s.contains(tf)&&tf.src&&tf.src!=='about:blank')tf.src='about:blank';if(dv&&s.contains(dv)&&!dv.src){dv.src=dv.dataset.src;dv.load()}}S.forEach(x=>x.querySelectorAll('video').forEach(v=>{if(x===s)v.play().catch(()=>{});else v.pause()}))}
 if(location.search.includes('shot')){const m=location.hash.slice(1).split('.');show((+m[0]||1)-1,+m[1]||0)}else show(0,0) /* refresh always starts from the first slide */
 </script>
-<script src="hmorb.js?v=20261224c"></script>
+<script src="hmorb.js?v=20261224d"></script>
 <script>
 /* AI context demo: the assistant's question + shortcuts change with the tab, like the prototype */
 (()=>{const box=document.querySelector('.aictx');if(!box)return;const T=(e)=>e;
@@ -1718,8 +1723,8 @@ if(location.search.includes('shot')){const m=location.hash.slice(1).split('.');s
  if(box.classList.contains('son')){started=1;hmOrb(box.querySelector('canvas'),{n:2600})}
 })();
 </script>
-<script src="text-fx.js?v=20261224c"></script>
-<script type="module" src="phone3d.js?v=20261224c"></script>
+<script src="text-fx.js?v=20261224d"></script>
+<script type="module" src="phone3d.js?v=20261224d"></script>
 <style>
 /* slide side panel (like Google Slides), opened/closed with the burger button or T */
 #fsb{position:fixed;top:16px;left:16px;z-index:62;width:44px;height:44px;border-radius:14px;border:1px solid var(--bd);background:rgba(17,26,51,.92);cursor:pointer;display:grid;place-items:center;padding:0;transition:background .2s}
