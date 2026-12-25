@@ -711,7 +711,8 @@ const kill = (o) => {
   r.setAnimationLoop(null); clearInterval(o.iv); if (o.ro) o.ro.disconnect();
   if (o.onPtr) removeEventListener('pointermove', o.onPtr);
   if (o.onStep && o.slideEl) o.slideEl.removeEventListener('deckstep', o.onStep);
-  (o.scene || o.S).traverse((x) => { if (x.geometry) x.geometry.dispose(); });
+  (o.scene || o.S).traverse((x) => { if (x.geometry) x.geometry.dispose(); if (x.material) [].concat(x.material).forEach((m) => { for (const k in m) if (m[k] && m[k].isTexture) m[k].dispose(); m.dispose(); }); });
+  if (MOBILE) for (const k in texCache) delete texCache[k]; /* phones: drop cached screen images so memory does not pile up */
   r.dispose(); r.forceContextLoss(); r.domElement.remove(); o.mount.classList.remove('ready');
 };
 for (const [sel, C] of KINDS) document.querySelectorAll(sel).forEach((m) => {

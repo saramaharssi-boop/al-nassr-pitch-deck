@@ -1710,11 +1710,13 @@ setInterval(()=>{if(!tf.closest('.slide').classList.contains('on'))return;let sc
 const TOUCH=matchMedia('(pointer: coarse)').matches||Math.min(screen.width,screen.height)<820;
 const dv=document.querySelector('.div-vid');if(dv){const ld=()=>{if(!dv.src){dv.src=dv.dataset.src;dv.load()}};if(!TOUCH){if(document.readyState==='complete')ld();else addEventListener('load',ld)}dv.addEventListener('play',ld);dv.addEventListener('canplay',()=>dv.classList.add('ok'));dv.addEventListener('error',()=>dv.remove())}
 /* images load in slide order: the slide you are on and the next two first, the rest in the background */
-function loadSl(sl){if(!sl||sl._ld)return;sl._ld=1;sl.querySelectorAll('img[data-src]').forEach(i=>{i.decoding='async';i.src=i.dataset.src;i.removeAttribute('data-src')});sl.querySelectorAll('[data-bgi]').forEach(e=>{e.style.backgroundImage=e.dataset.bgi;e.removeAttribute('data-bgi')})}
-function loadNear(n){for(let k=n-1;k<=n+2;k++)loadSl(S[k])}
+function loadSl(sl){if(!sl||sl._ld)return;sl._ld=1;sl.querySelectorAll('img[data-src]').forEach(i=>{i.decoding='async';i.src=i.dataset.src;i.dataset.lz=i.dataset.src;i.removeAttribute('data-src')});sl.querySelectorAll('[data-bgi]').forEach(e=>{e.style.backgroundImage=e.dataset.bgi;e.dataset.lzb=e.dataset.bgi;e.removeAttribute('data-bgi')})}
+/* phones: release the images of slides far from the current one, so memory does not pile up and crash the tab */
+function unloadSl(sl){if(!sl||!sl._ld||sl.classList.contains('on')||sl.classList.contains('was'))return;sl._ld=0;sl.querySelectorAll('img[data-lz]').forEach(i=>{i.dataset.src=i.dataset.lz;i.removeAttribute('src')});sl.querySelectorAll('[data-lzb]').forEach(e=>{e.dataset.bgi=e.dataset.lzb;e.style.backgroundImage=''})}
+function loadNear(n){if(TOUCH)S.forEach((x,k)=>{if(k<n-1||k>n+1)unloadSl(x)});for(let k=n-1;k<=n+(TOUCH?1:2);k++)loadSl(S[k])}
 (function(){const all=()=>S.forEach(loadSl);if(location.search.includes('shot')){all();return}
  const seq=()=>{let k=0;const go=()=>{while(k<S.length&&S[k]._ld)k++;if(k>=S.length)return;const sl=S[k];loadSl(sl);const ims=[...sl.querySelectorAll('img')].filter(i=>!i.complete);Promise.all(ims.map(i=>new Promise(r=>{i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true})}))).then(()=>setTimeout(go,60))};go()};
- if(document.readyState==='complete')setTimeout(seq,300);else addEventListener('load',()=>setTimeout(seq,300))})();
+ if(TOUCH)return; /* phones: no background loading of the whole deck */if(document.readyState==='complete')setTimeout(seq,300);else addEventListener('load',()=>setTimeout(seq,300))})();
 function onEnter(s){loadNear(S.indexOf(s));if(window.bleedSl)window.bleedSl(s);const ti=S.indexOf(tf.closest('.slide')),si=S.indexOf(s);if(!TOUCH&&(s.contains(tf)||(si>=ti-2&&si<ti))&&(!tf.src||tf.src==='about:blank'))tgo('s=home'); /* desktop: start loading the live app two slides early */if(TOUCH){if(!s.contains(tf)&&tf.src&&tf.src!=='about:blank')tf.src='about:blank';if(dv&&s.contains(dv)&&!dv.src){dv.src=dv.dataset.src;dv.load()}}S.forEach(x=>x.querySelectorAll('video').forEach(v=>{if(x===s)v.play().catch(()=>{});else v.pause()}))}
 if(location.search.includes('shot')){const m=location.hash.slice(1).split('.');show((+m[0]||1)-1,+m[1]||0)}else show(0,0) /* refresh always starts from the first slide */
 </script>
@@ -1739,7 +1741,7 @@ if(location.search.includes('shot')){const m=location.hash.slice(1).split('.');s
 })();
 </script>
 <script src="text-fx.js?v=20261224d"></script>
-<script type="module" src="phone3d.js?v=20261224d"></script>
+<script type="module" src="phone3d.js?v=20261225a"></script>
 <style>
 /* slide side panel (like Google Slides), opened/closed with the burger button or T */
 #fsb{position:fixed;top:16px;left:16px;z-index:62;width:44px;height:44px;border-radius:14px;border:1px solid var(--bd);background:rgba(17,26,51,.92);cursor:pointer;display:grid;place-items:center;padding:0;transition:background .2s}
