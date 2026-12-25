@@ -353,6 +353,7 @@ body{position:fixed;inset:0}
 /* poster while the live app loads, then the app fades in */
 .tyfr{background:#080D20 url(img/screens/home-v2.jpg) top center/100% auto no-repeat}
 .tyfr iframe{opacity:0;transition:opacity .5s}.tyfr.ok iframe{opacity:1}
+.tyfr{position:relative}.tyopen{display:none}.touch .tyfr iframe{display:none}.touch .tyopen{display:flex;position:absolute;inset:0;align-items:flex-end;justify-content:center;padding-bottom:120px;border:0;background:linear-gradient(transparent 55%,rgba(8,13,32,.75));cursor:pointer;font:inherit}.touch .tyopen b{background:#FFDF00;color:#080D20;font-size:30px;font-weight:800;padding:22px 40px;border-radius:60px;white-space:nowrap;box-shadow:0 20px 50px -10px rgba(0,0,0,.5)}
 /* live prototype slide: fill the side edges yellow on the left, navy on the right (no black bars) */
 html:has(.tryz.on),html:has(.tryz.on) body{background:linear-gradient(90deg in oklab,#FFDF00 0%,#f5cf00 37%,#1746C7 61%,#0b1747 80%,#080D20 100%)}
 /* divider video */
@@ -1398,7 +1399,7 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
     <p class="lead">This is the real prototype, not a video. Use the phone, or jump to a screen.</p>
     <p class="hint">Tip: tap the round HUMAIN button to ask the AI.</p>
   </div>
-  <div class="tryph a d2"><div class="tyfr"><iframe data-base="../Al-Nassr-Redesign/pitch-embed.html" title="Al Nassr prototype" loading="lazy"></iframe></div></div>
+  <div class="tryph a d2"><div class="tyfr"><iframe data-base="../Al-Nassr-Redesign/pitch-embed.html" title="Al Nassr prototype" loading="lazy"></iframe><button class="tyopen" type="button"><b>Open the live app ↗</b></button></div></div>
   <div class="tbtns tzr a d3"><button data-go="s=home" class="on">Home</button><button data-go="s=fixtures">Matches</button><button data-go="s=matchday&lv=0">Predict the score</button><button data-go="s=matchday&lv=4">Live · What did I miss?</button><button data-go="s=matchday&lv=8">Full time</button><button data-go="s=bk">Book tickets</button><button data-go="s=tickets">My tickets</button><button data-go="s=scan">Scan ticket</button><button data-go="s=stadium">Seat in 3D</button><button data-go="s=loyalty">Nassr Club</button><button data-go="s=board">Fan league table</button><button data-go="s=shop">Shop</button><button data-go="s=club">Our Club</button><button data-go="s=member">Profile</button></div>
 </section>
 
@@ -1670,7 +1671,9 @@ document.querySelectorAll('[data-phone3d]').forEach(m=>{const L=m.dataset.screen
 const tf=document.querySelector('.tyfr iframe');
 function tgo(h){tf.src=tf.dataset.base+'?r='+Date.now()+'#v=screens&'+h}
 tf.addEventListener('load',()=>{if(tf.src&&tf.src!=='about:blank')setTimeout(()=>tf.parentNode.classList.add('ok'),300);try{tf.contentWindow.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown'].includes(e.key)){e.preventDefault();tf.blur();next()}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();tf.blur();prev()}})}catch(_){}});
-document.querySelectorAll('.tbtns button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tbtns button').forEach(x=>x.classList.toggle('on',x===b));tgo(b.dataset.go)});
+const tTouch=()=>document.documentElement.classList.contains('touch'),topen=h=>window.open(tf.dataset.base+'#v=screens&'+h,'_blank'); /* phones: the live app opens in its own tab (inside the deck it ran the phone out of memory) */
+document.querySelectorAll('.tbtns button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tbtns button').forEach(x=>x.classList.toggle('on',x===b));if(tTouch())topen(b.dataset.go);else tgo(b.dataset.go)});
+{const o=document.querySelector('.tyopen');if(o)o.onclick=()=>topen((document.querySelector('.tbtns button.on')||{dataset:{go:'s=home'}}).dataset.go)}
 /* keep the chip in step with the screen open in the phone */
 setInterval(()=>{if(!tf.closest('.slide').classList.contains('on'))return;let sc,lv,n;try{const w=tf.contentWindow;sc=w.eval('S.screen');lv=w.eval('S.lv');n=w.eval('LV().length')}catch(_){return}if(!sc)return;
  const AL={ticket:'tickets',player:'club',challenges:'loyalty',mychal:'loyalty',rewards:'loyalty',activity:'loyalty',howto:'loyalty',fb:'home'};if(AL[sc])sc=AL[sc];let key='s='+sc;if(sc==='matchday')key=lv<=0?'s=matchday&lv=0':lv>=n-1?'s=matchday&lv=8':'s=matchday&lv=4';
@@ -1712,7 +1715,7 @@ function loadNear(n){for(let k=n-1;k<=n+2;k++)loadSl(S[k])}
 (function(){const all=()=>S.forEach(loadSl);if(location.search.includes('shot')){all();return}
  const seq=()=>{let k=0;const go=()=>{while(k<S.length&&S[k]._ld)k++;if(k>=S.length)return;const sl=S[k];loadSl(sl);const ims=[...sl.querySelectorAll('img')].filter(i=>!i.complete);Promise.all(ims.map(i=>new Promise(r=>{i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true})}))).then(()=>setTimeout(go,60))};go()};
  if(document.readyState==='complete')setTimeout(seq,300);else addEventListener('load',()=>setTimeout(seq,300))})();
-function onEnter(s){loadNear(S.indexOf(s));if(window.bleedSl)window.bleedSl(s);const ti=S.indexOf(tf.closest('.slide')),si=S.indexOf(s);if((s.contains(tf)||(!TOUCH&&si>=ti-2&&si<ti))&&(!tf.src||tf.src==='about:blank'))tgo('s=home'); /* desktop: start loading the live app two slides early */if(TOUCH){if(!s.contains(tf)&&tf.src&&tf.src!=='about:blank')tf.src='about:blank';if(dv&&s.contains(dv)&&!dv.src){dv.src=dv.dataset.src;dv.load()}}S.forEach(x=>x.querySelectorAll('video').forEach(v=>{if(x===s)v.play().catch(()=>{});else v.pause()}))}
+function onEnter(s){loadNear(S.indexOf(s));if(window.bleedSl)window.bleedSl(s);const ti=S.indexOf(tf.closest('.slide')),si=S.indexOf(s);if(!TOUCH&&(s.contains(tf)||(si>=ti-2&&si<ti))&&(!tf.src||tf.src==='about:blank'))tgo('s=home'); /* desktop: start loading the live app two slides early */if(TOUCH){if(!s.contains(tf)&&tf.src&&tf.src!=='about:blank')tf.src='about:blank';if(dv&&s.contains(dv)&&!dv.src){dv.src=dv.dataset.src;dv.load()}}S.forEach(x=>x.querySelectorAll('video').forEach(v=>{if(x===s)v.play().catch(()=>{});else v.pause()}))}
 if(location.search.includes('shot')){const m=location.hash.slice(1).split('.');show((+m[0]||1)-1,+m[1]||0)}else show(0,0) /* refresh always starts from the first slide */
 </script>
 <script src="hmorb.js?v=20261224d"></script>
