@@ -1021,6 +1021,13 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
 .v4f i svg{width:26px;height:26px}
 .v4f b{display:block;font-size:19px;font-weight:800}
 .v4f span{display:block;margin-top:3px;font-size:15px;color:var(--t2)}
+.mshot{display:none}
+/* phones: 3D slides are shown as pictures, no transitions or animations anywhere */
+.touch .mshots>:not(.mshot){display:none!important}
+.touch .mshots .mshot{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:none;z-index:50}
+.touch .mshots .mshot[data-s]:not(.son){opacity:0}
+.touch .slide.was:not(.on){display:none}
+.touch *,.touch *::before,.touch *::after{transition-duration:0s!important;transition-delay:0s!important;animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important}
 </style>
 </head>
 <body>
@@ -1028,7 +1035,8 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
 <div id="stage">
 
 <!-- 1 COVER -->
-<section class="slide">
+<section class="slide mshots">
+  <img class="mshot" alt="" data-src="img/m/s1-0.jpg">
   <div class="cov-bg"></div><div class="cov-sh"></div>
   <div class="cov">
     <img class="crest a" src="img/al-nassr.svg" alt="Al Nassr">
@@ -1108,7 +1116,8 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
 
 <!-- 6 PILLARS -->
 <!-- 7 AI -->
-<section class="slide story aiz" data-steps="3">
+<section class="slide mshots story aiz" data-steps="3">
+  <img class="mshot" alt="" data-src="img/m/s6-0.jpg" data-s="0"><img class="mshot" alt="" data-src="img/m/s6-1.jpg" data-s="1"><img class="mshot" alt="" data-src="img/m/s6-2.jpg" data-s="2">
   <div class="aigr"></div>
   <div class="ghost" data-s="0">One AI</div>
   <div class="stx">
@@ -1164,7 +1173,8 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
 </section>
 
 <!-- 9 ENGAGEMENT -->
-<section class="slide story loy" data-steps="2">
+<section class="slide mshots story loy" data-steps="2">
+  <img class="mshot" alt="" data-src="img/m/s9-0.jpg" data-s="0"><img class="mshot" alt="" data-src="img/m/s9-1.jpg" data-s="1">
   <div class="glow"></div>
   <div class="stx">
     <div class="blk" data-s="0">
@@ -1412,7 +1422,7 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
 <!-- 11 DIVIDER -->
 <section class="slide">
   <div class="div-bg"></div>
-  <video class="div-vid" data-src="img/stock/crowd-video.mp4" muted loop playsinline preload="auto"></video>
+  <video class="div-vid" data-src="img/stock/crowd-video.mp4?v=2" muted loop playsinline preload="auto"></video>
   <div class="div-sh"></div>
   <div class="div">
     <div class="ey a">The future</div>
@@ -1447,7 +1457,8 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
 </section>
 
 <!-- ANATOMY -->
-<section class="slide anat">
+<section class="slide mshots anat">
+  <img class="mshot" alt="" data-src="img/m/s15-0.jpg">
   <div class="anbg"></div>
   <div class="anglow"></div>
   <div class="anst" data-field data-iso></div>
@@ -1456,7 +1467,8 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
 </section>
 
 <!-- 14 VISION PHONES -->
-<section class="slide story vis2" data-steps="3">
+<section class="slide mshots story vis2" data-steps="3">
+  <img class="mshot" alt="" data-src="img/m/s16-0.jpg" data-s="0"><img class="mshot" alt="" data-src="img/m/s16-1.jpg" data-s="1"><img class="mshot" alt="" data-src="img/m/s16-2.jpg" data-s="2">
   <div class="scene sq" data-s="0,1,2">
     <div class="sqbg"></div>
     <div class="sspan"></div><div class="ssvig"></div>
@@ -1716,7 +1728,7 @@ setInterval(()=>{if(!tf.closest('.slide').classList.contains('on'))return;let sc
 const TOUCH=matchMedia('(pointer: coarse)').matches||Math.min(screen.width,screen.height)<820;
 const dv=document.querySelector('.div-vid');if(dv){const ld=()=>{if(!dv.src){dv.src=dv.dataset.src;dv.load()}};if(!TOUCH){if(document.readyState==='complete')ld();else addEventListener('load',ld)}dv.addEventListener('play',ld);dv.addEventListener('canplay',()=>dv.classList.add('ok'));dv.addEventListener('error',()=>dv.remove())}
 /* images load in slide order: the slide you are on and the next two first, the rest in the background */
-function loadSl(sl){if(!sl||sl._ld)return;sl._ld=1;sl.querySelectorAll('img[data-src]').forEach(i=>{i.decoding='async';i.src=i.dataset.src;i.dataset.lz=i.dataset.src;i.removeAttribute('data-src')});sl.querySelectorAll('[data-bgi]').forEach(e=>{e.style.backgroundImage=e.dataset.bgi;e.dataset.lzb=e.dataset.bgi;e.removeAttribute('data-bgi')})}
+function loadSl(sl){if(!sl||sl._ld)return;sl._ld=1;const ms=TOUCH&&sl.classList.contains('mshots');sl.querySelectorAll(ms?'img.mshot[data-src]':TOUCH?'img[data-src]':'img[data-src]:not(.mshot)').forEach(i=>{i.decoding='async';i.src=i.dataset.src;i.dataset.lz=i.dataset.src;i.removeAttribute('data-src')});if(!ms)sl.querySelectorAll('[data-bgi]').forEach(e=>{e.style.backgroundImage=e.dataset.bgi;e.dataset.lzb=e.dataset.bgi;e.removeAttribute('data-bgi')})}
 /* phones: release the images of slides far from the current one, so memory does not pile up and crash the tab */
 function unloadSl(sl){if(!sl||!sl._ld||sl.classList.contains('on')||sl.classList.contains('was'))return;sl._ld=0;sl.querySelectorAll('img[data-lz]').forEach(i=>{i.dataset.src=i.dataset.lz;i.removeAttribute('src')});sl.querySelectorAll('[data-lzb]').forEach(e=>{e.dataset.bgi=e.dataset.lzb;e.style.backgroundImage=''})}
 function loadNear(n){if(TOUCH)S.forEach((x,k)=>{if(k<n-1||k>n+1)unloadSl(x)});for(let k=n-1;k<=n+(TOUCH?1:2);k++)loadSl(S[k])}
@@ -1747,7 +1759,7 @@ if(location.search.includes('shot')){const m=location.hash.slice(1).split('.');s
 })();
 </script>
 <script src="text-fx.js?v=20261224d"></script>
-<script type="module" src="phone3d.js?v=20261225a"></script>
+<script type="module" src="phone3d.js?v=20261225b"></script>
 <style>
 /* slide side panel (like Google Slides), opened/closed with the burger button or T */
 #fsb{position:fixed;top:16px;left:16px;z-index:62;width:44px;height:44px;border-radius:14px;border:1px solid var(--bd);background:rgba(17,26,51,.92);cursor:pointer;display:grid;place-items:center;padding:0;transition:background .2s}

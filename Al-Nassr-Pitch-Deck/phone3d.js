@@ -717,7 +717,8 @@ const kill = (o) => {
 };
 for (const [sel, C] of KINDS) document.querySelectorAll(sel).forEach((m) => {
   const s = m.closest('.slide');
-  if (!MOBILE || !s) { make(m, C); return; }
+  if (MOBILE) return; /* phones: no 3D at all, the slide shows a picture instead */
+  if (!s) { make(m, C); return; }
   let inst = null, t = null;
   const sync = () => {
     if (s.classList.contains('on')) { clearTimeout(t); t = null; if (!inst) inst = make(m, C); }
