@@ -81,7 +81,7 @@ body{position:fixed;inset:0}
 #prog{position:fixed;left:0;top:0;height:3px;background:var(--y);z-index:9;transition:width .4s}
 
 /* ---- 1 cover ---- */
-.cov-bg{position:absolute;inset:0;background:url(img/stadium-alawwal.jpg) center/cover;filter:saturate(1.1)}
+.cov-bg{position:absolute;inset:0;background:url(img/stadium-alawwal.webp) center/cover;filter:saturate(1.1)}
 .cov-sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,32,.97) 0%,rgba(8,13,32,.88) 42%,rgba(8,13,32,.35) 75%,rgba(8,13,32,.7) 100%),linear-gradient(0deg,rgba(8,13,32,1) 0%,transparent 40%)}
 .cov{position:absolute;left:120px;top:150px;width:1000px}
 .cov .crest{width:120px;height:120px;margin-bottom:44px}
@@ -180,7 +180,7 @@ body{position:fixed;inset:0}
 .strip .ph{--w:290px}
 
 /* ---- 11 divider ---- */
-.div-bg{position:absolute;inset:0;background:url(img/al-nassr-supporters-2023.jpg) center 30%/cover}
+.div-bg{position:absolute;inset:0;background:url(img/al-nassr-supporters-2023.webp) center 30%/cover}
 .div-sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,13,32,.55),rgba(8,13,32,.95) 70%),linear-gradient(90deg,rgba(23,70,199,.45),transparent)}
 .div{position:absolute;left:120px;bottom:140px;width:1500px}
 .div .d1{font-size:200px;margin-top:30px}
@@ -239,7 +239,7 @@ body{position:fixed;inset:0}
 .pitch{position:relative;border-radius:1em;overflow:hidden;aspect-ratio:68/100;background:repeating-linear-gradient(0deg,#0f3d26 0 8%,#124a2e 8% 16%)}
 .pitch svg{position:absolute;inset:0;width:100%;height:100%}
 .heatb{position:absolute;border-radius:50%;filter:blur(10px);mix-blend-mode:screen}
-.vr{position:absolute;inset:0;background:url(img/stadium-alawwal.jpg) 40% center/cover}
+.vr{position:absolute;inset:0;background:url(img/stadium-alawwal.webp) 40% center/cover}
 .vr::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,13,32,.6),transparent 30%,transparent 55%,rgba(8,13,32,.95))}
 .vrui{position:absolute;inset:0;z-index:2;padding:14% 7% 8%;display:flex;flex-direction:column}
 .reticle{position:absolute;left:50%;top:44%;width:5em;height:5em;margin:-2.5em;border:2px solid rgba(255,255,255,.85);border-radius:50%;z-index:2}
@@ -351,11 +351,12 @@ body{position:fixed;inset:0}
 .tyfr{width:406px;height:906px;border-radius:50px;overflow:hidden;background:var(--n0);clip-path:inset(0 round 50px);-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)} /* Safari: clip the app's blurred nav to the rounded screen */
 .tyfr iframe{width:390px;height:870px;border:0;transform:scale(1.041);transform-origin:0 0;display:block}
 /* poster while the live app loads, then the app fades in */
-.tyfr{background:#080D20 url(img/screens/home-v2.jpg) top center/100% auto no-repeat}
+.tyfr{background:#080D20 url(img/screens/home-v2.webp) top center/100% auto no-repeat}
 .tyfr iframe{opacity:0;transition:opacity .5s}.tyfr.ok iframe{opacity:1}
 .tyfr{position:relative}.tyopen{display:none}.touch .tyfr iframe{display:none}.touch .tyopen{display:flex;position:absolute;inset:0;align-items:flex-end;justify-content:center;padding-bottom:120px;border:0;background:linear-gradient(transparent 55%,rgba(8,13,32,.75));cursor:pointer;font:inherit}.touch .tyopen b{background:#FFDF00;color:#080D20;font-size:30px;font-weight:800;padding:22px 40px;border-radius:60px;white-space:nowrap;box-shadow:0 20px 50px -10px rgba(0,0,0,.5)}
 /* live prototype slide: fill the side edges yellow on the left, navy on the right (no black bars) */
 html:has(.tryz.on),html:has(.tryz.on) body{background:linear-gradient(90deg in oklab,#FFDF00 0%,#f5cf00 37%,#1746C7 61%,#0b1747 80%,#080D20 100%)}
+html.touch:has(.tryz.on),html.touch:has(.tryz.on) body{background:#03060f} /* phones: prototype slide stays inside its frame like the others */
 /* divider video */
 .div-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s;transform:scale(1.08)}
 .div-vid.ok~.div-sh{background:linear-gradient(0deg,rgba(8,13,32,.95) 0%,rgba(8,13,32,.55) 40%,rgba(8,13,32,.05) 75%),linear-gradient(90deg,rgba(8,13,32,.6),transparent 60%)}
@@ -502,7 +503,7 @@ html:has(.tryz.on),html:has(.tryz.on) body{background:linear-gradient(90deg in o
 .pwall .pt2 b{font-size:21px}.pwall .pt2 .nm{font-size:22px}
 .pnote{grid-column:1/-1;text-align:right;color:var(--t3);font-size:15px}
 /* IBM: realistic night stadium + holographic data */
-.fut-ph{position:absolute;inset:-4%;background:url(img/stock/stadium-night-1.jpg) center 40%/cover;filter:saturate(1.15) contrast(1.08) brightness(.85);transform:scale(1.02);transition:transform 14s linear}
+.fut-ph{position:absolute;inset:-4%;background:url(img/stock/stadium-night-1.webp) center 40%/cover;filter:saturate(1.15) contrast(1.08) brightness(.85);transform:scale(1.02);transition:transform 14s linear}
 .fut.on .fut-ph{transform:scale(1.14) translate(-2%,1%)}
 .fut-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,70,199,.25),rgba(3,6,15,.2) 50%,rgba(3,6,15,.6)),repeating-linear-gradient(0deg,rgba(82,121,232,.07) 0 1px,transparent 1px 4px)}
 .holo{position:absolute;inset:0;pointer-events:none}
@@ -568,7 +569,7 @@ html:has(.tryz.on),html:has(.tryz.on) body{background:linear-gradient(90deg in o
 .son .arph{animation:arin 1s .2s cubic-bezier(.2,.8,.2,1) both}
 @keyframes arin{from{opacity:0;transform:perspective(1800px) rotateY(-30deg) rotateZ(-8deg) translateY(60px)}}
 .arscr{position:relative;width:100%;height:100%;border-radius:50px;overflow:hidden}
-.arview{position:absolute;inset:0;background:url(img/stock/stadium-night-1.jpg) 50% 72%/190% auto;filter:saturate(1.2) brightness(1.05)}
+.arview{position:absolute;inset:0;background:url(img/stock/stadium-night-1.webp) 50% 72%/190% auto;filter:saturate(1.2) brightness(1.05)}
 .arlines{position:absolute;inset:0;width:100%;height:100%}
 .arlines path{fill:none;stroke:#ffdf00;stroke-width:5;stroke-linecap:round;marker-end:url(#ah);stroke-dasharray:400;stroke-dashoffset:400;filter:drop-shadow(0 0 6px rgba(255,223,0,.8))}
 .son .arlines path{animation:ardraw 1s 1.1s ease-out forwards}.son .arlines path:nth-child(3){animation-delay:1.3s}.son .arlines path:nth-child(4){animation-delay:1.5s}.son .arlines path:nth-child(5){animation-delay:1.7s}
@@ -603,7 +604,7 @@ html:has(.tryz.on),html:has(.tryz.on) body{background:linear-gradient(90deg in o
 .son .wfph{animation:arin 1s .2s cubic-bezier(.2,.8,.2,1) both}
 .wfscr{position:relative;width:100%;height:100%;border-radius:52px;overflow:hidden}
 .wf3d{position:absolute;inset:0}.wftop,.wfbot{z-index:2}.wf3d canvas{width:100%!important;height:100%!important;display:block}
-.wfview{position:absolute;inset:0;background:url(img/stock/crowd-yellow-2.jpg) center/cover;filter:saturate(1.1)}
+.wfview{position:absolute;inset:0;background:url(img/stock/crowd-yellow-2.webp) center/cover;filter:saturate(1.1)}
 .wfview::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,9,20,.55),transparent 25%,transparent 70%,rgba(5,9,20,.75))}
 .wftop{position:absolute;left:18px;right:18px;top:56px;padding:14px 18px;border-radius:20px;background:rgba(8,13,32,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14)}
 .wftop small{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--y)}
@@ -625,14 +626,14 @@ html:has(.tryz.on),html:has(.tryz.on) body{background:linear-gradient(90deg in o
 /* seat simulation card */
 .fcard.seatsim{width:560px;right:150px;bottom:auto;top:200px}
 .pano{position:relative;height:250px;margin-top:16px;border-radius:18px;overflow:hidden;background:#000}
-.pv{position:absolute;inset:0;background:url(img/stock/stadium-night-1.jpg) 0% 62%/220% auto;animation:pan 14s ease-in-out infinite alternate}
+.pv{position:absolute;inset:0;background:url(img/stock/stadium-night-1.webp) 0% 62%/220% auto;animation:pan 14s ease-in-out infinite alternate}
 @keyframes pan{to{background-position:100% 62%}}
 .pano::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.55));pointer-events:none}
 .ph360{position:absolute;left:12px;bottom:12px;padding:7px 12px;border-radius:99px;background:rgba(8,13,32,.75);color:#fff;font-size:13px;font-weight:700;z-index:1}
 .pseat{position:absolute;right:12px;top:12px;padding:7px 12px;border-radius:99px;background:var(--y);color:var(--n0);font-size:13px;font-weight:900;z-index:1}
 /* full-screen seat simulation */
 .ss360{background:#000}
-.sspan{position:absolute;inset:-2%;background:url(img/stock/stadium-night-1.jpg) 0% 60%/auto 118%;animation:sspan 22s ease-in-out infinite alternate}
+.sspan{position:absolute;inset:-2%;background:url(img/stock/stadium-night-1.webp) 0% 60%/auto 118%;animation:sspan 22s ease-in-out infinite alternate}
 @keyframes sspan{to{background-position:100% 60%}}
 .ssvig{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,32,.92) 0%,rgba(8,13,32,.55) 35%,transparent 60%),radial-gradient(130% 100% at 60% 50%,transparent 55%,rgba(0,0,0,.6))}
 .sshud{position:absolute;left:50%;top:60px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:99px;background:rgba(8,13,32,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);font-weight:700;font-size:17px;z-index:1}
@@ -652,7 +653,7 @@ html:has(.tryz.on),html:has(.tryz.on) body{background:linear-gradient(90deg in o
 @keyframes acbob{0%,100%{translate:0 0}50%{translate:0 -8px}}
 /* entry: Nassr live-activity card over the fan */
 .entsc{background:#080d20}
-.entph{position:absolute;left:560px;top:0;right:0;bottom:0;background:url(img/stock/fan-entry-nassr-v2.jpg) 40% 30%/cover;-webkit-mask:linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 22%)}
+.entph{position:absolute;left:560px;top:0;right:0;bottom:0;background:url(img/stock/fan-entry-nassr-v2.webp) 40% 30%/cover;-webkit-mask:linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 22%)}
 .la{position:absolute;left:1200px;top:560px;width:640px;border-radius:30px;overflow:hidden;background:rgba(14,16,24,.82);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.55);color:#fff}
 .son .la{animation:laIn .9s .3s cubic-bezier(.2,.8,.2,1) both}
 @keyframes laIn{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
@@ -733,7 +734,7 @@ html:has(.tryz.on),html:has(.tryz.on) body{background:linear-gradient(90deg in o
 .loy .pts2>div{display:flex;align-items:baseline;gap:10px;padding:10px 18px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.04)}
 .loy .pts2{width:auto;flex-direction:row;gap:10px}.loy .pts2>div{opacity:1!important;transform:none!important}.loy .pts2 b{width:auto;font-size:28px}.loy .pts2 span{font-size:17px}
 .sq{background:#070c1e}
-.sqbg{position:absolute;inset:0;background:url(img/stock/crowd-yellow-2.jpg) center/cover;filter:brightness(.45) saturate(1.1);opacity:0;transition:opacity 1.2s}
+.sqbg{position:absolute;inset:0;background:url(img/stock/crowd-yellow-2.webp) center/cover;filter:brightness(.45) saturate(1.1);opacity:0;transition:opacity 1.2s}
 .vis2:not(.inst)[data-cur="2"] .sqbg{opacity:1}
 .sq .sspan,.sq .ssvig{opacity:0;transition:opacity 1.1s ease}
 .sq .sspan{transform:scale(1.18);filter:blur(10px);transition:opacity 1.1s ease,transform 3s cubic-bezier(.2,.7,.2,1),filter 1.6s ease}
@@ -774,7 +775,7 @@ html:has(.tryz.on),html:has(.tryz.on) body{background:linear-gradient(90deg in o
 .anrow>div{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:700}
 .anrow i{width:46px;height:46px}.anrow i::after{inset:11px}
 .trip{background:#050914}
-.trbg{position:absolute;inset:0;background:url(img/stock/fan-phone-nassr-v3.jpg) 40% center/cover;transform:scale(1.04);transition:transform 8s ease}
+.trbg{position:absolute;inset:0;background:url(img/stock/fan-phone-nassr-v3.webp) 40% center/cover;transform:scale(1.04);transition:transform 8s ease}
 .trip.on .trbg{transform:scale(1)}
 .trsh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,9,20,.92),rgba(5,9,20,.6) 34%,rgba(5,9,20,0) 55%),linear-gradient(0deg,rgba(5,9,20,.8),transparent 30%)}
 .trph{position:absolute;right:110px;top:110px;width:400px;height:840px;border-radius:60px;background:#05070d;padding:13px;box-shadow:0 0 0 3px #2b3550,0 60px 120px rgba(0,0,0,.7),0 0 120px rgba(255,223,0,.18)}
@@ -846,6 +847,7 @@ body[data-dir="f"] .anat + .vis2.on .vsh{animation:vshin 1.6s 1s both}@keyframes
 .clgr{position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 25%,rgba(23,70,199,.45),transparent 65%),radial-gradient(50% 50% at 50% 30%,rgba(255,223,0,.10),transparent 60%),linear-gradient(170deg,#0a1440,#080D20 55%,#050816)}
 /* background reaches past the 16:9 frame so wide or tall windows show no black edges */
 .clz{overflow:visible}.clz .clgr{inset:-600px -1100px;background:radial-gradient(28% 33% at 50% 38%,rgba(23,70,199,.45),transparent 65%),radial-gradient(23% 24% at 50% 40.5%,rgba(255,223,0,.10),transparent 60%),linear-gradient(170deg,#0a1440,#080D20 55%,#050816)}
+.touch .clz{overflow:hidden}.touch .clz .clgr{inset:0} /* phones: closing slide stays inside its frame */
 .clblob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
 .clblob.b1{width:700px;height:700px;left:-120px;top:420px;background:#1746C7;animation:clfl 14s ease-in-out infinite alternate}
 .clblob.b2{width:520px;height:520px;right:-80px;top:-120px;background:rgba(255,223,0,.35);animation:clfl 11s ease-in-out infinite alternate-reverse}
@@ -961,11 +963,11 @@ body[data-dir="f"] .anat + .vis2.on .vsh{animation:vshin 1.6s 1s both}@keyframes
 .v180sc::before{display:none}
 .v180sh{position:absolute;inset:0;background:linear-gradient(270deg,rgba(5,9,20,.88) 0%,rgba(5,9,20,.45) 38%,rgba(5,9,20,0) 60%),linear-gradient(0deg,rgba(5,9,20,.85),transparent 35%);pointer-events:none}
 .inst .vsh{transition:opacity .8s}.lst[data-cur="1"] .vsh{opacity:0}
-.v180bg{position:absolute;inset:-30px;background:url(img/stock/stadium-night-1.jpg) center/cover;filter:blur(6px) brightness(.55)}
+.v180bg{position:absolute;inset:-30px;background:url(img/stock/stadium-night-1.webp) center/cover;filter:blur(6px) brightness(.55)}
 .v180sc .arph.v180{right:auto;left:90px;transform:perspective(1800px) rotateY(10deg) rotateZ(3deg)}
 .son .arph.v180{animation:v180in 1s .2s cubic-bezier(.2,.8,.2,1) both}
 @keyframes v180in{from{opacity:0;transform:perspective(1800px) rotateY(30deg) rotateZ(8deg) translateY(60px)}}
-.v180pan{position:absolute;inset:0;background:url(img/stock/stadium-night-1.jpg) 0% 66%/220% auto;filter:saturate(1.2) brightness(1.05);animation:v180pan 14s ease-in-out infinite alternate}
+.v180pan{position:absolute;inset:0;background:url(img/stock/stadium-night-1.webp) 0% 66%/220% auto;filter:saturate(1.2) brightness(1.05);animation:v180pan 14s ease-in-out infinite alternate}
 @keyframes v180pan{to{background-position:100% 66%}}
 .v180 .vdial .nd{animation:v180nd 14s ease-in-out infinite alternate}
 @keyframes v180nd{from{transform:rotate(-62deg)}to{transform:rotate(62deg)}}
@@ -978,7 +980,7 @@ body[data-dir="f"] .anat + .vis2.on .vsh{animation:vshin 1.6s 1s both}@keyframes
 .inst .blk.v180t{left:1080px;width:640px}
 .v180t .h2{font-size:84px;white-space:nowrap}
 /* Find my seat -> Live stats: the portrait phone turns landscape and tilts into the live-stats phone, the crowd fades into the stadium */
-.lstcrowd{position:absolute;inset:0;background:url(img/stock/crowd-yellow-2.jpg) center/cover;filter:brightness(.45) saturate(1.1);opacity:0;pointer-events:none}
+.lstcrowd{position:absolute;inset:0;background:url(img/stock/crowd-yellow-2.webp) center/cover;filter:brightness(.45) saturate(1.1);opacity:0;pointer-events:none}
 body[data-dir="f"] .lst.on[data-cur="0"] .lstcrowd{animation:lstfade 1.8s .4s both}
 @keyframes lstfade{from{opacity:1}to{opacity:0}}
 body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arph{animation:lstph 1.7s cubic-bezier(.65,0,.25,1) both}
@@ -1027,7 +1029,7 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
 .touch .mshots .mshot{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:none;z-index:50}
 .touch .mshots .mshot[data-s]:not(.son){opacity:0}
 .touch .slide.was:not(.on){display:none}
-.touch *,.touch *::before,.touch *::after{transition-duration:0s!important;transition-delay:0s!important;animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important}
+.touch .slide:not(.aiz),.touch .slide:not(.aiz) *,.touch .slide:not(.aiz) *::before,.touch .slide:not(.aiz) *::after{transition-duration:0s!important;transition-delay:0s!important;animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important}
 </style>
 </head>
 <body>
@@ -1036,7 +1038,7 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
 
 <!-- 1 COVER -->
 <section class="slide mshots">
-  <img class="mshot" alt="" data-src="img/m/s1-0.jpg">
+  <img class="mshot" alt="" data-src="img/m/s1-0.webp">
   <div class="cov-bg"></div><div class="cov-sh"></div>
   <div class="cov">
     <img class="crest a" src="img/al-nassr.svg" alt="Al Nassr">
@@ -1045,7 +1047,7 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
     <p class="lead a d3">A fan app built around the match, powered by AI, connected to the stadium, and designed to bring fans back every week.</p>
     <div class="meta a d4"><span class="hmpw">AI powered by <img src="img/humain-wordmark-white.svg" alt="HUMAIN"></span></div>
   </div>
-  <div class="p3d cov3d" data-phone3d data-auto="3800" data-screens="img/screens/home-v2.jpg,img/screens/pre-v2.jpg,img/screens/live40-v2.jpg,img/screens/stadium3d.jpg"><div class="ph fb"><img src="img/screens/home-v2.jpg" alt=""></div></div>
+  <div class="p3d cov3d" data-phone3d data-auto="3800" data-screens="img/screens/home-v2.webp,img/screens/pre-v2.webp,img/screens/live40-v2.webp,img/screens/stadium3d.webp"><div class="ph fb"><img src="img/screens/home-v2.webp" alt=""></div></div>
 </section>
 
 <!-- 2 PROBLEM -->
@@ -1076,12 +1078,12 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
     <p class="lead a d2" style="margin-top:26px;max-width:1100px">We recorded and mapped every main flow. Each club builds its app for a different goal. None of them covers the full matchday.</p>
   </div>
   <div class="clubs">
-    <div class="cl a d2"><img src="img/rm.png" alt=""><b>Real Madrid</b><span class="role">Match tool</span><p>Opens straight on the match. Must register before using the app.</p></div>
+    <div class="cl a d2"><img src="img/rm.webp" alt=""><b>Real Madrid</b><span class="role">Match tool</span><p>Opens straight on the match. Must register before using the app.</p></div>
     <div class="cl a d3"><img src="img/bar.png" alt=""><b>FC Barcelona</b><span class="role">Hub</span><p>Shortcut buttons, own video channel, rate-the-game challenge.</p></div>
-    <div class="cl a d3"><img src="img/fcb.png" alt=""><b>FC Bayern</b><span class="role">Game</span><p>Guess-the-score game, trophy camera, your name on a jersey.</p></div>
-    <div class="cl a d4"><img src="img/ju.png" alt=""><b>Juventus</b><span class="role">Newsroom</span><p>Match page with 5 tabs and AI-written live updates.</p></div>
-    <div class="cl a d4"><img src="img/mc.png" alt=""><b>Man City</b><span class="role">Publisher</span><p>Magazine-style home built to grow news and video views.</p></div>
-    <div class="cl a d5"><img src="img/cb.png" alt=""><b>Club Brugge</b><span class="role">Store</span><p>Sells membership, tickets and shop. 24% of home is shop.</p></div>
+    <div class="cl a d3"><img src="img/fcb.webp" alt=""><b>FC Bayern</b><span class="role">Game</span><p>Guess-the-score game, trophy camera, your name on a jersey.</p></div>
+    <div class="cl a d4"><img src="img/ju.webp" alt=""><b>Juventus</b><span class="role">Newsroom</span><p>Match page with 5 tabs and AI-written live updates.</p></div>
+    <div class="cl a d4"><img src="img/mc.webp" alt=""><b>Man City</b><span class="role">Publisher</span><p>Magazine-style home built to grow news and video views.</p></div>
+    <div class="cl a d5"><img src="img/cb.webp" alt=""><b>Club Brugge</b><span class="role">Store</span><p>Sells membership, tickets and shop. 24% of home is shop.</p></div>
   </div>
   <div class="pg"><img src="img/al-nassr.svg" alt=""><span class="pgn"></span></div>
 </section>
@@ -1116,8 +1118,8 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
 
 <!-- 6 PILLARS -->
 <!-- 7 AI -->
-<section class="slide mshots story aiz" data-steps="3">
-  <img class="mshot" alt="" data-src="img/m/s6-0.jpg" data-s="0"><img class="mshot" alt="" data-src="img/m/s6-1.jpg" data-s="1"><img class="mshot" alt="" data-src="img/m/s6-2.jpg" data-s="2">
+<section class="slide story aiz" data-steps="3">
+  
   <div class="aigr"></div>
   <div class="ghost" data-s="0">One AI</div>
   <div class="stx">
@@ -1133,7 +1135,7 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
     <div class="blk aiin" data-s="1"><h2 class="h2">One AI.<br><em>Every tab.</em></h2><p class="lead">It sits on every page and changes with it. Open it in the shop and it talks kits and sizes. Open it on Matches and it talks tickets and line-ups.</p><div class="ideas"><span>Home: news &amp; points</span><span>Matches: tickets &amp; line-ups</span><span>Shop: kits &amp; sizes</span><span>Club: history &amp; legends</span></div></div>
     <div class="blk" data-s="2"><h2 class="h2">Guide. Narrator.<br><em>Analyst.</em></h2><p class="lead">The same AI card lives in the Match Center and changes with the match.</p><div class="aip3"><div><small>Before</small><b>Guide</b><span>Pundits’ summary, line-ups explained, ask anything before kick-off.</span></div><div><small>During</small><b>Narrator</b><span>“What did I miss?” in 30 seconds, every goal explained live.</span></div><div><small>After</small><b>Analyst</b><span>Why we won, the key moments, and the points you earned.</span></div></div></div>
   </div>
-  <div class="p3d aiph" data-phone3d data-screens="img/screens/humain.jpg,img/screens/humain.jpg,img/screens/humain.jpg"><div class="ph fb"><img data-src="img/screens/humain.jpg" alt=""></div></div>
+  <div class="p3d aiph" data-phone3d data-screens="img/screens/humain.webp,img/screens/humain.webp,img/screens/humain.webp"><div class="ph fb"><img data-src="img/screens/humain.webp" alt=""></div></div>
   <div class="hmint2" data-s="1"><i class="rg"></i><i class="rg r2"></i><img data-src="img/humain-wordmark-white.svg" alt=""><small>Your Nassr assistant</small></div>
   <div class="aictx aiin" data-s="1">
     <div class="acfloat"><small>In Home</small><b>news, points and your next match</b></div>
@@ -1142,39 +1144,39 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
     <div class="acchips"></div>
   </div>
   <div class="trio" data-s="2">
-    <figure><figcaption><small>Before</small><b>Guide</b></figcaption><div class="tph"><img data-src="img/screens/pre-v2.jpg" alt=""></div></figure>
-    <figure><figcaption><small>During</small><b>Narrator</b></figcaption><div class="tph"><img data-src="img/screens/live40-v2.jpg" alt=""></div></figure>
-    <figure><figcaption><small>After</small><b>Analyst</b></figcaption><div class="tph"><img data-src="img/screens/ft.jpg" alt=""></div></figure>
+    <figure><figcaption><small>Before</small><b>Guide</b></figcaption><div class="tph"><img data-src="img/screens/pre-v2.webp" alt=""></div></figure>
+    <figure><figcaption><small>During</small><b>Narrator</b></figcaption><div class="tph"><img data-src="img/screens/live40-v2.webp" alt=""></div></figure>
+    <figure><figcaption><small>After</small><b>Analyst</b></figcaption><div class="tph"><img data-src="img/screens/ft.webp" alt=""></div></figure>
   </div>
   <div class="rail"><b data-r="0">Before · during · after</b><b data-r="1">Every tab</b><b data-r="2">Guide · Narrator · Analyst</b></div>
   <div class="hmtag"><span>AI powered by</span><img data-src="img/humain-wordmark-white.svg" alt="HUMAIN"></div>
 </section>
 
 <section class="slide story pil2" data-steps="1">
-  <div class="bgph" data-s="0" data-bgi="url(img/stock/crowd-yellow-2.jpg)" style=""></div>
+  <div class="bgph" data-s="0" data-bgi="url(img/stock/crowd-yellow-2.webp)" style=""></div>
   <div class="bgsh"></div>
   <div class="bignum" data-s="0">03</div>
   <div class="stx">
     <div class="blk" data-s="0"><h2 class="h2">Play every match,<br><em>earn every week</em></h2><p class="lead">Three games every matchday, and community challenges all week. Every action counts in Nassr Club.</p><div class="aip3 y"><div><small>Kick-off</small><b>Predict</b><span>Call the score before 22’ and win +50 points.</span></div><div><small>Walk-out</small><b>Sing</b><span>Sing the anthem with the stadium. HUMAIN counts your lines.</span></div><div><small>85’</small><b>Vote</b><span>Pick your Player of the Match before full time.</span></div><div><small>All week</small><b>Walk together</b><span>10,000 steps a day with fans across the Kingdom. +150 points.</span></div></div></div>
   </div>
-  <div class="trio y" data-s="0"><figure><figcaption><small>Kick-off</small><b>Predict</b></figcaption><div class="tph"><img data-src="img/screens/predict-sheet.jpg" alt="" style="object-position:0 0%"></div></figure><figure><figcaption><small>Walk-out</small><b>Sing</b></figcaption><div class="tph"><img data-src="img/screens/anthem.jpg" alt="" style="object-position:0 0%"></div></figure><figure><figcaption><small>85’</small><b>Vote</b></figcaption><div class="tph"><img data-src="img/screens/potm.jpg" alt="" style="object-position:0 0%"></div></figure><figure><figcaption><small>All week</small><b>Walk</b></figcaption><div class="tph"><img data-src="img/screens/walk.jpg" alt="" style="object-position:0 0%"></div></figure></div>
+  <div class="trio y" data-s="0"><figure><figcaption><small>Kick-off</small><b>Predict</b></figcaption><div class="tph"><img data-src="img/screens/predict-sheet.webp" alt="" style="object-position:0 0%"></div></figure><figure><figcaption><small>Walk-out</small><b>Sing</b></figcaption><div class="tph"><img data-src="img/screens/anthem.webp" alt="" style="object-position:0 0%"></div></figure><figure><figcaption><small>85’</small><b>Vote</b></figcaption><div class="tph"><img data-src="img/screens/potm.webp" alt="" style="object-position:0 0%"></div></figure><figure><figcaption><small>All week</small><b>Walk</b></figcaption><div class="tph"><img data-src="img/screens/walk.webp" alt="" style="object-position:0 0%"></div></figure></div>
 </section>
 
 
 <!-- 8 STADIUM -->
 <section class="slide story" data-steps="1">
-  <div class="bgph" data-s="0" data-bgi="url(img/stock/fan-pay-nassr-v3.jpg)" style=""></div>
+  <div class="bgph" data-s="0" data-bgi="url(img/stock/fan-pay-nassr-v3.webp)" style=""></div>
   <div class="bgsh"></div>
   <div class="stx">
     <div class="ey a">Pillar 02 · Stadium</div>
     <div class="blk" data-s="0"><h2 class="h2">Book it<br><em>in the app</em></h2><p class="lead">Three steps, all inside the Nassr app.</p><div class="aip3 y"><div><small>Step 1</small><b>Pick your team</b><span>Sit with your team’s fans. Members get the presale.</span></div><div><small>Step 2</small><b>Pick your seat</b><span>Choose a section on the stadium map and how many tickets.</span></div><div><small>Step 3</small><b>Pay</b><span>Apple Pay, card or your Nassr points.</span></div></div></div>
   </div>
-  <div class="trio y" data-s="0"><figure><figcaption><small>Step 1</small><b>Team</b></figcaption><div class="tph"><img data-src="img/screens/bk-team-v2.jpg" alt="" style="object-position:0 0%"></div></figure><figure><figcaption><small>Step 2</small><b>Seat</b></figcaption><div class="tph"><img data-src="img/screens/bk-seat.jpg" alt="" style="object-position:0 0%"></div></figure><figure><figcaption><small>Step 3</small><b>Pay</b></figcaption><div class="tph"><img data-src="img/screens/bk-pay.jpg" alt="" style="object-position:0 0%"></div></figure></div>
+  <div class="trio y" data-s="0"><figure><figcaption><small>Step 1</small><b>Team</b></figcaption><div class="tph"><img data-src="img/screens/bk-team-v2.webp" alt="" style="object-position:0 0%"></div></figure><figure><figcaption><small>Step 2</small><b>Seat</b></figcaption><div class="tph"><img data-src="img/screens/bk-seat.webp" alt="" style="object-position:0 0%"></div></figure><figure><figcaption><small>Step 3</small><b>Pay</b></figcaption><div class="tph"><img data-src="img/screens/bk-pay.webp" alt="" style="object-position:0 0%"></div></figure></div>
 </section>
 
 <!-- 9 ENGAGEMENT -->
 <section class="slide mshots story loy" data-steps="2">
-  <img class="mshot" alt="" data-src="img/m/s9-0.jpg" data-s="0"><img class="mshot" alt="" data-src="img/m/s9-1.jpg" data-s="1">
+  <img class="mshot" alt="" data-src="img/m/s9-0.webp" data-s="0"><img class="mshot" alt="" data-src="img/m/s9-1.webp" data-s="1">
   <div class="glow"></div>
   <div class="stx">
     <div class="blk" data-s="0">
@@ -1202,14 +1204,14 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
       <p class="pgain"><b>What partners get:</b> reach to Nassr fans, matchday footfall, rewards that cost less than ads.</p>
     </div>
   </div>
-  <div class="p3d" data-s="0" data-phone3d data-screens="img/screens/loyalty-v2.jpg"><div class="ph fb"><img data-src="img/screens/loyalty-v2.jpg" alt=""></div></div>
+  <div class="p3d" data-s="0" data-phone3d data-screens="img/screens/loyalty-v2.webp"><div class="ph fb"><img data-src="img/screens/loyalty-v2.webp" alt=""></div></div>
   <div class="pwall" data-s="1">
-    <div class="pt2" data-bgi="url(img/partners/kingdom-centre.jpg)" style=""><img data-src="img/partners/uber.svg" alt="Uber" style="height:26px;filter:invert(1)"><b>25% off the ride to Al-Awwal Park</b></div>
-    <div class="pt2" data-bgi="url(img/partners/kudu.jpg)" style=""><img data-src="img/partners/kudu-wordmark-white.png" alt="Kudu" style="height:30px"><b>30% off 2 meals</b></div>
-    <div class="pt2" data-bgi="url(img/partners/kingdom-centre.jpg)" style="background-position:right"><img data-src="img/partners/fourseasons.svg" alt="Four Seasons" style="height:30px;filter:brightness(0) invert(1)"><b>Najd Knight: 20% off a weekend stay</b></div>
-    <div class="pt2" data-bgi="url(img/partners/halfmillion.jpg)" style=""><span class="nm">Half Million</span><b>2 free coffees</b></div>
-    <div class="pt2" data-bgi="url(img/partners/granada.jpg)" style=""><span class="nm">Granada Center</span><b>SAR 50 off shopping</b></div>
-    <div class="pt2" data-bgi="url(img/stock/stadium-food-2.jpg)" style=""><span class="nm">Al-Awwal Park kiosks</span><b>Free drink with any meal</b></div>
+    <div class="pt2" data-bgi="url(img/partners/kingdom-centre.webp)" style=""><img data-src="img/partners/uber.svg" alt="Uber" style="height:26px;filter:invert(1)"><b>25% off the ride to Al-Awwal Park</b></div>
+    <div class="pt2" data-bgi="url(img/partners/kudu.webp)" style=""><img data-src="img/partners/kudu-wordmark-white.webp" alt="Kudu" style="height:30px"><b>30% off 2 meals</b></div>
+    <div class="pt2" data-bgi="url(img/partners/kingdom-centre.webp)" style="background-position:right"><img data-src="img/partners/fourseasons.svg" alt="Four Seasons" style="height:30px;filter:brightness(0) invert(1)"><b>Najd Knight: 20% off a weekend stay</b></div>
+    <div class="pt2" data-bgi="url(img/partners/halfmillion.webp)" style=""><span class="nm">Half Million</span><b>2 free coffees</b></div>
+    <div class="pt2" data-bgi="url(img/partners/granada.webp)" style=""><span class="nm">Granada Center</span><b>SAR 50 off shopping</b></div>
+    <div class="pt2" data-bgi="url(img/stock/stadium-food-2.webp)" style=""><span class="nm">Al-Awwal Park kiosks</span><b>Free drink with any meal</b></div>
     <small class="pnote">Examples, not signed deals</small>
   </div>
   <div class="rail"><b data-r="0">Levels · Earn · Rewards</b><b data-r="1">Partners</b></div>
@@ -1219,7 +1221,7 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
 /* shared: masked icons */
 .ico{display:inline-block;width:26px;height:26px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;flex:none}
 /* ---- Loyalty rewards ecosystem ---- */
-.eco .ecobg{position:absolute;inset:0;background:url(img/stock/crowd-yellow-2.jpg) center/cover;opacity:.12;filter:saturate(.6)}
+.eco .ecobg{position:absolute;inset:0;background:url(img/stock/crowd-yellow-2.webp) center/cover;opacity:.12;filter:saturate(.6)}
 .eco .ecobg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--n0) 8%,rgba(8,13,32,.6) 50%,var(--n0) 96%)}
 .eco .lead{max-width:1520px;margin-top:24px;font-size:24px}
 .ecoflow{position:absolute;left:120px;right:120px;top:430px;height:300px;display:grid;grid-template-columns:1fr 150px 300px 150px 1fr;align-items:center}
@@ -1301,7 +1303,7 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
 .act .anote{position:absolute;right:120px;bottom:100px;font-size:15px;color:var(--t3)}
 /* option B: phone receiving the four nudges */
 .act .bph{position:absolute;left:1130px;top:120px;width:360px;height:840px;border-radius:58px;background:linear-gradient(145deg,#3a4660,#141a2b 40%,#2c3650 70%,#0d1220);padding:11px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),0 0 0 1px #000,0 40px 100px rgba(0,0,0,.65),0 0 120px rgba(23,70,199,.35)}
-.act .bscr{position:relative;height:100%;border-radius:48px;overflow:hidden;background:#05070f url(img/stock/stadium-night-1.jpg) 55% center/cover}
+.act .bscr{position:relative;height:100%;border-radius:48px;overflow:hidden;background:#05070f url(img/stock/stadium-night-1.webp) 55% center/cover}
 .act .bscr::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 60% at 50% 0%,rgba(23,70,199,.25),transparent 60%),linear-gradient(180deg,rgba(8,13,32,.15) 0%,rgba(8,13,32,.35) 30%,rgba(8,13,32,.7) 60%,rgba(8,13,32,.9))}
 .act .bscr::after{content:"";position:absolute;left:50%;top:12px;width:110px;height:32px;border-radius:20px;background:#000;transform:translateX(-50%)}
 .act .bclk{position:relative;text-align:center;padding-top:70px}
@@ -1458,7 +1460,7 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
 
 <!-- ANATOMY -->
 <section class="slide mshots anat">
-  <img class="mshot" alt="" data-src="img/m/s15-0.jpg">
+  <img class="mshot" alt="" data-src="img/m/s15-0.webp">
   <div class="anbg"></div>
   <div class="anglow"></div>
   <div class="anst" data-field data-iso></div>
@@ -1468,7 +1470,7 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
 
 <!-- 14 VISION PHONES -->
 <section class="slide mshots story vis2" data-steps="3">
-  <img class="mshot" alt="" data-src="img/m/s16-0.jpg" data-s="0"><img class="mshot" alt="" data-src="img/m/s16-1.jpg" data-s="1"><img class="mshot" alt="" data-src="img/m/s16-2.jpg" data-s="2">
+  <img class="mshot" alt="" data-src="img/m/s16-0.webp" data-s="0"><img class="mshot" alt="" data-src="img/m/s16-1.webp" data-s="1"><img class="mshot" alt="" data-src="img/m/s16-2.webp" data-s="2">
   <div class="scene sq" data-s="0,1,2">
     <div class="sqbg"></div>
     <div class="sspan"></div><div class="ssvig"></div>
@@ -1491,7 +1493,7 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
 
 <!-- LIVE STATS + 180° (future): continues from Find my seat -->
 <section class="slide story vis2 inst lst" data-steps="2">
-  <div class="scene arsc" data-s="0" data-bgi="url(img/stock/stadium-night-1.jpg)" style="">
+  <div class="scene arsc" data-s="0" data-bgi="url(img/stock/stadium-night-1.webp)" style="">
     <div class="lstcrowd"></div>
     <div class="arph"><div class="arscr">
       <div class="arview"></div>
@@ -1520,10 +1522,10 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
   <g transform="translate(720 259)"><g class="chip"><rect x="-44" y="-22" width="88" height="40" rx="12"/><text class="v" x="0" y="-2">8%</text><text class="k" x="0" y="12">Across</text></g></g>
 </g>
         <line x1="600" y1="365" x2="600" y2="310" stroke="#ffdf00" stroke-width="2" stroke-dasharray="3 4"/>
-        <g class="pchip" transform="translate(600 290)"><rect x="-66" y="-20" width="132" height="40" rx="20"/><circle cx="-46" cy="0" r="15" fill="#080d20"/><image href="img/p7-nassr.jpg" x="-60" y="-14" width="28" height="28" style="clip-path:circle(14px at 14px 14px)"/><text x="-24" y="-2" class="pn">Ronaldo</text><text x="-24" y="12" class="pk">#7 · 34 passes</text></g>
+        <g class="pchip" transform="translate(600 290)"><rect x="-66" y="-20" width="132" height="40" rx="20"/><circle cx="-46" cy="0" r="15" fill="#080d20"/><image href="img/p7-nassr.webp" x="-60" y="-14" width="28" height="28" style="clip-path:circle(14px at 14px 14px)"/><text x="-24" y="-2" class="pn">Ronaldo</text><text x="-24" y="12" class="pk">#7 · 34 passes</text></g>
       </svg>
       <div class="arpanel">
-        <div class="arav"><img data-src="img/p7-nassr.jpg" alt=""><span class="arcube">3D</span></div>
+        <div class="arav"><img data-src="img/p7-nassr.webp" alt=""><span class="arcube">3D</span></div>
         <small class="arpos">#7 · Forward</small>
         <b class="arnm">Cristiano Ronaldo</b>
         <div class="artabs"><span>Dribbles</span><span>Shots</span><span class="on">Passes</span></div>
@@ -1592,12 +1594,12 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s
       <div class="la-bot"><div>Block 112<br>Row F, Seat 9</div><span class="la-btn">Directions</span><span class="la-qr"><i style="--ic:url(img/icons/qr-code.svg)"></i></span></div>
     </div>
   </div>
-  <div class="scene" data-s="1" data-bgi="url(img/stock/stadium-food-2.jpg)" style="">
-    <div class="sgc c-wait"><div class="sgh"><img class="cr" data-src="img/al-nassr.svg" alt=""><small>Kiosk 12 · Block 112</small><b>3 min</b><span class="brand">NASSR</span></div><div class="sgbd"><b>Shortest queue near you</b><p>Order now and skip the line. Coffee bar L2: 5 min.</p><div class="sgdeal"><img data-src="img/partners/kudu-wordmark-white.png" alt="Kudu"><span><b>20% off</b> for Nassr members</span></div><div class="sgbtn"><i style="--ic:url(img/icons/cup-hot.svg)"></i>Skip the queue</div></div></div>
+  <div class="scene" data-s="1" data-bgi="url(img/stock/stadium-food-2.webp)" style="">
+    <div class="sgc c-wait"><div class="sgh"><img class="cr" data-src="img/al-nassr.svg" alt=""><small>Kiosk 12 · Block 112</small><b>3 min</b><span class="brand">NASSR</span></div><div class="sgbd"><b>Shortest queue near you</b><p>Order now and skip the line. Coffee bar L2: 5 min.</p><div class="sgdeal"><img data-src="img/partners/kudu-wordmark-white.webp" alt="Kudu"><span><b>20% off</b> for Nassr members</span></div><div class="sgbtn"><i style="--ic:url(img/icons/cup-hot.svg)"></i>Skip the queue</div></div></div>
   </div>
-  <div class="scene" data-s="2" data-bgi="url(img/stock/fan-pay-nassr-v3.jpg)" style="">
+  <div class="scene" data-s="2" data-bgi="url(img/stock/fan-pay-nassr-v3.webp)" style="">
     <div class="sgc c-pay pay2"><div class="pwal"><div class="wbk wbk1"><span>Nassr Club · Al Alami</span></div><div class="wbk wbk2"><span>Bank card</span></div><div class="vcard pcard"><span class="art"></span>
-      <div class="pct"><span class="pcbr"><img data-src="img/sahl-logo-white.png" alt="Sahl" class="sahl"><small>Al Nassr edition</small></span>
+      <div class="pct"><span class="pcbr"><img data-src="img/sahl-logo-white.webp" alt="Sahl" class="sahl"><small>Al Nassr edition</small></span>
         <svg class="nfc" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 8.5a5 5 0 0 1 0 7"/><path d="M12 6a8.5 8.5 0 0 1 0 12"/><path d="M15.5 3.5a12 12 0 0 1 0 17"/></svg></div>
       <i class="pcc"></i><div class="pcn">•••• •••• •••• 4821</div>
       <div class="pcb"><span><small>Card holder</small><b>SARA M.</b></span><span><small>Expires</small><b>12/29</b></span><svg class="visa" viewBox="0 0 80 26" aria-label="Visa"><text x="0" y="23" font-family="Archivo,Arial,sans-serif" font-size="28" font-weight="900" font-style="italic" fill="#fff" letter-spacing="-.5">VISA</text></svg></div>
@@ -1716,7 +1718,7 @@ setInterval(()=>{if(!tf.closest('.slide').classList.contains('on'))return;let sc
  if(document.readyState==='complete')setTimeout(getA,4000);else addEventListener('load',()=>setTimeout(getA,4000)); // whole file in memory: instant start + seeking works on any server
  function play(){clearInterval(fade);A.volume=0;A.currentTime=START;A.play().catch(()=>{ // browser blocked sound until the first click/key: start on that
    const go=e=>{if(e.target.closest&&e.target.closest('.anth'))return;['pointerdown','keydown','touchstart'].forEach(t=>removeEventListener(t,go,true));if(want)play()};['pointerdown','keydown','touchstart'].forEach(t=>addEventListener(t,go,true))});fade=setInterval(()=>{A.volume=Math.min(VOL,A.volume+.03);if(A.volume>=VOL)clearInterval(fade)},80)}
- const stop=()=>{clearInterval(fade);fade=setInterval(()=>{A.volume=Math.max(0,A.volume-.03);if(A.volume<=0){clearInterval(fade);A.pause();A.currentTime=START}},60)};
+ const stop=()=>{clearInterval(fade);if(document.documentElement.classList.contains('touch')){A.pause();A.currentTime=START;return} /* phones: iOS ignores volume changes, so a fade never ends: stop at once */fade=setInterval(()=>{A.volume=Math.max(0,A.volume-.03);if(A.volume<=0){clearInterval(fade);A.pause();A.currentTime=START}},60)};
  const sync=()=>{const on=cz.classList.contains('on');if(on&&!want){want=true;play()}else if(!on&&want){want=false;stop()}};
  // unlock sound on the first click/key anywhere in the deck (scrolling alone does not count as a click for the browser)
  const unlock=()=>{['pointerdown','keydown','touchstart'].forEach(t=>removeEventListener(t,unlock,true));if(want)return;A.muted=true;A.play().then(()=>{if(!want){A.pause();A.currentTime=START}A.muted=false}).catch(()=>{A.muted=false})};
@@ -1759,7 +1761,7 @@ if(location.search.includes('shot')){const m=location.hash.slice(1).split('.');s
 })();
 </script>
 <script src="text-fx.js?v=20261224d"></script>
-<script type="module" src="phone3d.js?v=20261225b"></script>
+<script type="module" src="phone3d.js?v=20261225c"></script>
 <style>
 /* slide side panel (like Google Slides), opened/closed with the burger button or T */
 #fsb{position:fixed;top:16px;left:16px;z-index:62;width:44px;height:44px;border-radius:14px;border:1px solid var(--bd);background:rgba(17,26,51,.92);cursor:pointer;display:grid;place-items:center;padding:0;transition:background .2s}
