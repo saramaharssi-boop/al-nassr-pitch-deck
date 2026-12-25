@@ -53,9 +53,12 @@ class FlipPhone {
   }
   async load() {
     try {
-      const [g, ...tex] = await Promise.all([loadPhone(), ...this.screens.map(loadTex)]);
+      /* show the phone as soon as the model + the first screen are in; the other screens load after */
+      const c0 = Math.min(this.screens.length - 1, +(this.mount.closest('.slide')?.dataset.cur || 0));
+      const [g, t0] = await Promise.all([loadPhone(), loadTex(this.screens[c0])]);
       if (this.dead) return;
-      this.tex = tex;
+      const tex = this.tex = this.screens.map((u, i) => (i === c0 || u === this.screens[c0] ? t0 : null));
+      this.screens.forEach((u, i) => { if (!tex[i]) loadTex(u).then((t) => { tex[i] = t; }).catch(() => {}); });
       const src = g.scene.getObjectByName('PHONE_ROOT');
       g.scene.updateMatrixWorld(true);
       const p = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3();
@@ -73,7 +76,7 @@ class FlipPhone {
         m.envMapIntensity = o.name === 'Screen_Glass_Blank' ? 0.15 : 1.3;
       });
       const scr = root.getObjectByName('Screen_Glass_Blank');
-      const c0 = Math.min(this.screens.length - 1, +(this.mount.closest('.slide')?.dataset.cur || 0)); this.idx = this.shown = c0;
+      this.idx = this.shown = c0;
       this.mat = new THREE.MeshBasicMaterial({ map: tex[c0], toneMapped: false });
       scr.material = this.mat;
       this.fit();
@@ -103,8 +106,8 @@ class FlipPhone {
       this.turnT = reduced ? 1 : Math.min(1, this.turnT + dt / 1.15);
       const k = this.turnT < 0.5 ? 4 * this.turnT ** 3 : 1 - Math.pow(-2 * this.turnT + 2, 3) / 2;
       this.turn = this.turnFrom + (this.turnTo - this.turnFrom) * k;
-      if (this.turnT > 0.5 && this.shown !== this.idx) { this.shown = this.idx; this.mat.map = this.tex[this.idx]; this.mat.needsUpdate = true; }
-    } else if (this.shown !== this.idx) { this.shown = this.idx; this.mat.map = this.tex[this.idx]; this.mat.needsUpdate = true; }
+      if (this.turnT > 0.5 && this.shown !== this.idx && this.tex[this.idx]) { this.shown = this.idx; this.mat.map = this.tex[this.idx]; this.mat.needsUpdate = true; }
+    } else if (this.shown !== this.idx && this.tex[this.idx]) { this.shown = this.idx; this.mat.map = this.tex[this.idx]; this.mat.needsUpdate = true; }
     /* idle: after the intro flip it faces front, then sways on its own (no mouse needed) */
     const idle = reduced ? 0 : ei * ei;
     const tx = idle * (Math.sin(this.time * 0.55) * 0.07 + Math.sin(this.time * 0.23) * 0.03);

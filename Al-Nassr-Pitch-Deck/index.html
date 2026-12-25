@@ -6,6 +6,8 @@
 <script>/* opened as a file? jump to the local server (needed for the 3D phone & live app) */
 if(location.protocol==='file:'){const u='http://127.0.0.1:4430/Al-Nassr-Pitch-Deck/index.html',p=new Image();p.onload=()=>location.replace(u+location.hash);p.src=u.replace('index.html','img/al-nassr.svg')+'?'+Date.now()}</script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<link rel="modulepreload" href="vendor/three.module.min.js"><link rel="modulepreload" href="vendor/addons/loaders/GLTFLoader.js"><link rel="modulepreload" href="vendor/addons/utils/BufferGeometryUtils.js"><link rel="modulepreload" href="vendor/addons/environments/RoomEnvironment.js"><link rel="modulepreload" href="phone3d.js?v=20261225d">
+<link rel="preload" href="vendor/phone.glb" as="fetch" crossorigin fetchpriority="high"><link rel="preload" href="img/screens/home-v2.webp" as="image" fetchpriority="high"><link rel="preload" href="img/stadium-alawwal.webp" as="image" fetchpriority="high"> <!-- first slide first: 3D phone + its screen + cover photo -->
 <script>if(location.search.includes("shot")){window.requestAnimationFrame=cb=>setTimeout(()=>cb(performance.now()),16)}</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1664,7 +1666,7 @@ const CL=[['rm','Real Madrid',['best','app','web','conc','no','web','no','no']],
  ['mc','Man City',['app','best','mix','no','no','web','no','no']],
  ['cb','Club Brugge',['best','app','mix','web','no','mix','no','no']]];
 const h=document.getElementById('heat');
-h.innerHTML=`<tr><th></th>${AREAS.map(a=>`<th>${a}</th>`).join('')}</tr>`+CL.map(([k,n,v])=>`<tr><td class="club"><img src="img/${k}.png">${n}</td>${v.map(x=>`<td class="${P[x][0]}">${P[x][1]}</td>`).join('')}</tr>`).join('')
+h.innerHTML=`<tr><th></th>${AREAS.map(a=>`<th>${a}</th>`).join('')}</tr>`+CL.map(([k,n,v])=>`<tr><td class="club"><img src="img/${k}.${k==='bar'?'png':'webp'}">${n}</td>${v.map(x=>`<td class="${P[x][0]}">${P[x][1]}</td>`).join('')}</tr>`).join('')
  +`<tr class="sep"><td colspan="9"></td></tr><tr class="us"><td class="club"><img src="img/al-nassr.svg">Al Nassr</td>${['In app','In app','In app','In app','4 per match','In app','Nassr AI · HUMAIN','Seat 3D + more'].map(t=>`<td>${t}</td>`).join('')}</tr>`;
 
 /* deck engine: slides with data-steps advance step by step on wheel / arrows, then move on */
@@ -1729,7 +1731,7 @@ setInterval(()=>{if(!tf.closest('.slide').classList.contains('on'))return;let sc
  btn.onclick=()=>{if(A.paused)play();else A.pause()};}}
 /* divider video (phones: the video and the try-it app load only on their own slide) */
 const TOUCH=matchMedia('(pointer: coarse)').matches||Math.min(screen.width,screen.height)<820;
-const dv=document.querySelector('.div-vid');if(dv){const ld=()=>{if(!dv.src){dv.src=dv.dataset.src;dv.load()}};if(!TOUCH){if(document.readyState==='complete')ld();else addEventListener('load',ld)}dv.addEventListener('play',ld);dv.addEventListener('canplay',()=>dv.classList.add('ok'));dv.addEventListener('error',()=>dv.remove())}
+const dv=document.querySelector('.div-vid');if(dv){const ld=()=>{if(!dv.src){dv.src=dv.dataset.src;dv.load()}};if(!TOUCH){const l2=()=>setTimeout(ld,9000);if(document.readyState==='complete')l2();else addEventListener('load',l2)} /* desktop: crowd video after the first slides are in */dv.addEventListener('play',ld);dv.addEventListener('canplay',()=>dv.classList.add('ok'));dv.addEventListener('error',()=>dv.remove())}
 /* images load in slide order: the slide you are on and the next two first, the rest in the background */
 function loadSl(sl){if(!sl||sl._ld)return;sl._ld=1;const ms=TOUCH&&sl.classList.contains('mshots');sl.querySelectorAll(ms?'img.mshot[data-src]':TOUCH?'img[data-src]':'img[data-src]:not(.mshot)').forEach(i=>{i.decoding='async';i.src=i.dataset.src;i.dataset.lz=i.dataset.src;i.removeAttribute('data-src')});if(!ms)sl.querySelectorAll('[data-bgi]').forEach(e=>{e.style.backgroundImage=e.dataset.bgi;e.dataset.lzb=e.dataset.bgi;e.removeAttribute('data-bgi')})}
 /* phones: release the images of slides far from the current one, so memory does not pile up and crash the tab */
@@ -1762,7 +1764,7 @@ if(location.search.includes('shot')){const m=location.hash.slice(1).split('.');s
 })();
 </script>
 <script src="text-fx.js?v=20261224d"></script>
-<script type="module" src="phone3d.js?v=20261225c"></script>
+<script type="module" src="phone3d.js?v=20261225d"></script>
 <style>
 /* slide side panel (like Google Slides), opened/closed with the burger button or T */
 #fsb{position:fixed;top:16px;left:16px;z-index:62;width:44px;height:44px;border-radius:14px;border:1px solid var(--bd);background:rgba(17,26,51,.92);cursor:pointer;display:grid;place-items:center;padding:0;transition:background .2s}
