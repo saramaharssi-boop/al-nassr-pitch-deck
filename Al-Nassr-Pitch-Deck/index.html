@@ -1648,7 +1648,7 @@ h.innerHTML=`<tr><th></th>${AREAS.map(a=>`<th>${a}</th>`).join('')}</tr>`+CL.map
 /* deck engine: slides with data-steps advance step by step on wheel / arrows, then move on */
 document.querySelectorAll('.slide').forEach((x,j)=>{const p=x.querySelector('.pgn');if(p)p.textContent=String(j+1).padStart(2,'0')});
 const S=[...document.querySelectorAll('.slide')],st=document.getElementById('stage');let i=0,k=0,lock=0;
-function fit(){const PW=document.body.classList.contains('fs')?FSW:0,W=innerWidth-PW,s=Math.min(W/1920,innerHeight/1080);st.style.left=(PW+W/2)+'px';st.style.transform=`translate(-50%,-50%) scale(${s})`;st.style.setProperty('--bx',Math.max(0,Math.ceil((innerWidth/s-1920)/2)+4)+'px');st.style.setProperty('--by',Math.max(0,Math.ceil((innerHeight/s-1080)/2)+4)+'px');const u=document.getElementById('ui');if(u){u.style.right=((W-1920*s)/2+22)+'px';u.style.bottom=((innerHeight-1080*s)/2+18)+'px'}}
+function fit(){const PW=document.body.classList.contains('fs')?FSW:0,W=innerWidth-PW,s=Math.min(W/1920,innerHeight/1080);st.style.left=(PW+W/2)+'px';st.style.transform=`translate(-50%,-50%) scale(${s})`;{const tch=document.documentElement.classList.contains('touch'); /* phones/tablets: no bleed, the huge bars would blow up memory */st.style.setProperty('--bx',tch?'0px':Math.max(0,Math.ceil((innerWidth/s-1920)/2)+4)+'px');st.style.setProperty('--by',tch?'0px':Math.max(0,Math.ceil((innerHeight/s-1080)/2)+4)+'px')}const u=document.getElementById('ui');if(u){u.style.right=((W-1920*s)/2+22)+'px';u.style.bottom=((innerHeight-1080*s)/2+18)+'px'}}
 const FSW=264; /* width of the slide side panel */
 addEventListener('resize',fit);fit();
 const nst=s=>+(s.dataset.steps||1);
@@ -1795,7 +1795,7 @@ const edge=(e,cs)=>{const p=e.offsetParent;if(!p||p.offsetWidth<1900||e.children
   if(Math.abs(T)<2){st.top='calc(-1*var(--by))';h='calc('+H+'px + var(--by))'}
   if(Math.abs(B)<2){h=h.startsWith('calc')?'calc('+H+'px + 2*var(--by))':'calc('+H+'px + var(--by))';if(Math.abs(T)>=2)st.top=T+'px'}
   if(w!==W+'px'||h!==H+'px'){st.right='auto';st.bottom='auto';st.width=w;st.height=h;st.maxWidth='none'}};
-function one(sl){if(sl._bl||!sl.offsetWidth)return;sl._bl=1;{
+function one(sl){if(document.documentElement.classList.contains('touch')||sl._bl||!sl.offsetWidth)return;sl._bl=1;{
   sl.classList.add('bled');
   // the slide's own colour
   const scs=getComputedStyle(sl);if(hasBg(scs)){const d=document.createElement('div');d.className='bleedcp bleed';d.style.background=scs.backgroundColor;d.style.zIndex='-1';sl.prepend(d)}
