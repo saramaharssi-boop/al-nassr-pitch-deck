@@ -6,7 +6,7 @@
 <script>/* opened as a file? jump to the local server (needed for the 3D phone & live app) */
 if(location.protocol==='file:'){const u='http://127.0.0.1:4430/Al-Nassr-Pitch-Deck/index.html',p=new Image();p.onload=()=>location.replace(u+location.hash);p.src=u.replace('index.html','img/al-nassr.svg')+'?'+Date.now()}</script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-<link rel="modulepreload" href="vendor/three.module.min.js"><link rel="modulepreload" href="vendor/addons/loaders/GLTFLoader.js"><link rel="modulepreload" href="vendor/addons/utils/BufferGeometryUtils.js"><link rel="modulepreload" href="vendor/addons/environments/RoomEnvironment.js"><link rel="modulepreload" href="phone3d.js?v=20261225d">
+<link rel="modulepreload" href="vendor/three.module.min.js"><link rel="modulepreload" href="vendor/addons/loaders/GLTFLoader.js"><link rel="modulepreload" href="vendor/addons/utils/BufferGeometryUtils.js"><link rel="modulepreload" href="vendor/addons/environments/RoomEnvironment.js"><link rel="modulepreload" href="phone3d.js?v=20261225e">
 <link rel="preload" href="vendor/phone.glb" as="fetch" crossorigin fetchpriority="high"><link rel="preload" href="img/screens/home-v2.webp" as="image" fetchpriority="high"><link rel="preload" href="img/stadium-alawwal.webp" as="image" fetchpriority="high"> <!-- first slide first: 3D phone + its screen + cover photo -->
 <script>if(location.search.includes("shot")){window.requestAnimationFrame=cb=>setTimeout(()=>cb(performance.now()),16)}</script>
 
@@ -1764,7 +1764,7 @@ if(location.search.includes('shot')){const m=location.hash.slice(1).split('.');s
 })();
 </script>
 <script src="text-fx.js?v=20261224d"></script>
-<script type="module" src="phone3d.js?v=20261225d"></script>
+<script type="module" src="phone3d.js?v=20261225e"></script>
 <style>
 /* slide side panel (like Google Slides), opened/closed with the burger button or T */
 #fsb{position:fixed;top:16px;left:16px;z-index:62;width:44px;height:44px;border-radius:14px;border:1px solid var(--bd);background:rgba(17,26,51,.92);cursor:pointer;display:grid;place-items:center;padding:0;transition:background .2s}

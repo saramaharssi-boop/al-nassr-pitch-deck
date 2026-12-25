@@ -722,6 +722,15 @@ for (const [sel, C] of KINDS) document.querySelectorAll(sel).forEach((m) => {
   const s = m.closest('.slide');
   if (MOBILE && !s?.classList.contains('aiz')) return; /* phones: no 3D except the AI slide, other slides show a picture instead */
   if (!s) { make(m, C); return; }
+  if (!MOBILE) { /* desktop: build the current/next slides' 3D now, the rest one by one after the first slide is up */
+    const S = [...document.querySelectorAll('.slide')], k = S.indexOf(s), cur = () => Math.max(0, S.findIndex((x) => x.classList.contains('on')));
+    let done = false, mo = null; const go = () => { if (!done) { done = true; if (mo) mo.disconnect(); make(m, C); } };
+    if (k <= cur() + 1 || location.search.includes('shot')) { go(); return; }
+    mo = new MutationObserver(() => { if (Math.abs(k - cur()) <= 2) go(); }); S.forEach((x) => mo.observe(x, { attributes: true, attributeFilter: ['class'] }));
+    const later = () => setTimeout(go, 2500 + 900 * k);
+    if (document.readyState === 'complete') later(); else addEventListener('load', later);
+    return;
+  }
   let inst = null, t = null;
   const sync = () => {
     if (s.classList.contains('on')) { clearTimeout(t); t = null; if (!inst) inst = make(m, C); }
