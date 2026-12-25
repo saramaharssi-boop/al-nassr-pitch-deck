@@ -985,6 +985,12 @@ body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arph{animation:lstph 1.7s cubic-
 @keyframes lstph{from{transform:perspective(1800px) translate(105px,25px) rotateY(0deg) rotateZ(-90deg) scale(.84)}to{transform:perspective(1800px) translate(0,0) rotateY(-10deg) rotateZ(-3deg) scale(1)}}
 body[data-dir="f"] .lst.on[data-cur="0"] .arsc .arscr{animation:lstscr .7s 1.35s both}
 @keyframes lstscr{from{opacity:0}}
+/* phones: slide 17 without full-screen blur/colour filters (they ran mobile Safari out of memory) */
+.touch .lst .arsc::before{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(8,13,32,.5)}
+.touch .lst .v180bg{filter:none;inset:0}.touch .lst .v180bg::after{content:"";position:absolute;inset:0;background:rgba(8,13,32,.5)}
+.touch .lst .lstcrowd,.touch .lst .arview,.touch .lst .v180pan{filter:none}
+.touch .lst .arpanel,.touch .lst .vhud{backdrop-filter:none;-webkit-backdrop-filter:none}.touch .lst .arpanel{background:linear-gradient(180deg,rgba(23,70,199,.6),rgba(8,13,32,.94) 45%)}.touch .lst .vhud{background:rgba(5,9,20,.8)}
+.touch .lst .lstcrowd::after{content:"";position:absolute;inset:0;background:rgba(8,13,32,.55)}
 /* 180°: screen 20% darker so the radar dial reads */
 .v180pan::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.2)}
 .v180 .vdial::before{content:"";position:absolute;left:-40px;right:-40px;top:-10px;bottom:-24px;background:radial-gradient(50% 60% at 50% 100%,rgba(0,0,0,.45),transparent);z-index:-1}
@@ -1817,6 +1823,9 @@ function one(sl){if(document.documentElement.classList.contains('touch')||sl._bl
 window.bleedSl=one; /* hidden slides are display:none, so each slide is measured when it is first shown */
 const run=()=>document.querySelectorAll('#stage>.slide').forEach(one);
 if(document.readyState==='complete')run();else addEventListener('load',run)})();
+</script>
+<script>/* phones: strip moving blur filters and frosted-glass blurs (big memory cost, crashed mobile tabs) */
+if(document.documentElement.classList.contains('touch')){const fix=list=>{for(const r of list){try{if(r.cssRules&&!(r instanceof CSSKeyframesRule))fix(r.cssRules);if(r instanceof CSSKeyframesRule){for(const k of r.cssRules)if(/blur/.test(k.style.filter))k.style.removeProperty('filter')}else if(r.style){if(r.style.backdropFilter||r.style.webkitBackdropFilter){r.style.setProperty('backdrop-filter','none');r.style.setProperty('-webkit-backdrop-filter','none')}}}catch(_){}}};for(const s of document.styleSheets){try{fix(s.cssRules)}catch(_){}}}
 </script>
 </body>
 </html>
